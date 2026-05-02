@@ -1,3 +1,182 @@
-[{
-
-}]
+[
+    {
+    "id": 1,
+    "nombre": "Agenda 2026 Clásica",
+    "categoria": "agendas",
+    "precio": 85,
+    "activo": true,
+    "descripcion": "Vista diaria, tapa dura y cierre elástico. Ideal para oficina.",
+    "imagen": "https://picsum.photos/id/101/400/300"
+    },
+    {
+    "id": 2,
+    "nombre": "Agenda Floral Semanal",
+    "categoria": "agendas",
+    "precio": 72,
+    "activo": true,
+    "descripcion": "Diseño botánico con espiral y stickers incluidos.",
+    "imagen": "https://picsum.photos/id/102/400/300"
+    },
+    {
+    "id": 3,
+    "nombre": "Agenda Minimalista Pocket",
+    "categoria": "agendas",
+    "precio": 45,
+    "activo": true,
+    "descripcion": "Tamaño A6, perfecta para llevar en el bolso o mochila.",
+    "imagen": "https://picsum.photos/id/103/400/300"
+    },
+    {
+    "id": 4,
+    "nombre": "Agenda Ejecutiva Cuero",
+    "categoria": "agendas",
+    "precio": 99,
+    "activo": true,
+    "descripcion": "Tapa de cuero sintético, hojas de 90g color ahuesado.",
+    "imagen": "https://picsum.photos/id/104/400/300"
+    },
+    {
+    "id": 5,
+    "nombre": "Agenda Astral 2026",
+    "categoria": "agendas",
+    "precio": 88,
+    "activo": true,
+    "descripcion": "Incluye efemérides astrológicas y calendario lunar.",
+    "imagen": "https://picsum.photos/id/106/400/300"
+    },
+    {
+    "id": 6,
+    "nombre": "Agenda Docente A4",
+    "categoria": "agendas",
+    "precio": 95,
+    "activo": true,
+    "descripcion": "Planificador de clases, asistencia y calificaciones.",
+    "imagen": "https://picsum.photos/id/107/400/300"
+    },
+    {
+    "id": 7,
+    "nombre": "Agenda Perpetua Kraft",
+    "categoria": "agendas",
+    "precio": 50,
+    "activo": true,
+    "descripcion": "Sin fechas fijas, empezá a usarla cuando quieras.",
+    "imagen": "https://picsum.photos/id/108/400/300"
+    },
+    {
+    "id": 8,
+    "nombre": "Agenda de Viaje",
+    "categoria": "agendas",
+    "precio": 65,
+    "activo": true,
+    "descripcion": "Contiene mapas, checklists y organizador de gastos.",
+    "imagen": "https://picsum.photos/id/109/400/300"
+    },
+    {
+    "id": 9,
+    "nombre": "Agenda Pastel Soft",
+    "categoria": "agendas",
+    "precio": 58,
+    "activo": true,
+    "descripcion": "Colores suaves y hojas de puntos para bullet journaling.",
+    "imagen": "https://picsum.photos/id/110/400/300"
+    },
+    {
+    "id": 10,
+    "nombre": "Agenda Gamer Limited Edition",
+    "categoria": "agendas",
+    "precio": 79,
+    "activo": true,
+    "descripcion": "Diseño temático con separadores de tus juegos favoritos.",
+    "imagen": "https://picsum.photos/id/111/400/300"
+    },
+    {
+    "id": 11,
+    "nombre": "Set de Lápices de Colores x24",
+    "categoria": "útiles",
+    "precio": 35,
+    "activo": true,
+    "descripcion": "Lápices graduados de alta resistencia y colores vibrantes.",
+    "imagen": "https://picsum.photos/id/112/400/300"
+    },
+    {
+    "id": 12,
+    "nombre": "Cuaderno Universitario Rayado",
+    "categoria": "útiles",
+    "precio": 28,
+    "activo": true,
+    "descripcion": "80 hojas, espiral doble metálico y margen reforzado.",
+    "imagen": "https://picsum.photos/id/113/400/300"
+    },
+    {
+    "id": 13,
+    "nombre": "Resaltadores Pastel x6",
+    "categoria": "útiles",
+    "precio": 42,
+    "activo": true,
+    "descripcion": "Punta biselada, no traspasan el papel.",
+    "imagen": "https://picsum.photos/id/114/400/300"
+    },
+    {
+    "id": 14,
+    "nombre": "Bolígrafo de Gel Negro 0.5mm",
+    "categoria": "útiles",
+    "precio": 12,
+    "activo": true,
+    "descripcion": "Escritura ultra suave y secado rápido.",
+    "imagen": "https://picsum.photos/id/115/400/300"
+    },
+    {
+    "id": 15,
+    "nombre": "Regla Metálica 30cm",
+    "categoria": "útiles",
+    "precio": 15,
+    "activo": true,
+    "descripcion": "Acero inoxidable con grabado láser duradero.",
+    "imagen": "https://picsum.photos/id/116/400/300"
+    },
+    {
+    "id": 16,
+    "nombre": "Cartuchera de Dos Pisos",
+    "categoria": "útiles",
+    "precio": 60,
+    "activo": true,
+    "descripcion": "Gran capacidad con elásticos organizadores internos.",
+    "imagen": "https://picsum.photos/id/117/400/300"
+    },
+    {
+    "id": 17,
+    "nombre": "Corrector en Cinta",
+    "categoria": "útiles",
+    "precio": 22,
+    "activo": true,
+    "descripcion": "Aplicación seca instantánea, permite escribir encima rápido.",
+    "imagen": "https://picsum.photos/id/118/400/300"
+    },
+    {
+    "id": 18,
+    "nombre": "Goma de Borrar de Precisión",
+    "categoria": "útiles",
+    "precio": 10,
+    "activo": true,
+    "descripcion": "No deja residuos y es libre de PVC.",
+    "imagen": "https://picsum.photos/id/119/400/300"
+    },
+    {
+    "id": 19,
+    "nombre": "Set de Geometría Completo",
+    "categoria": "útiles",
+    "precio": 33,
+    "activo": true,
+    "descripcion": "Incluye escuadra, transportador y compás metálico.",
+    "imagen": "https://picsum.photos/id/120/400/300"
+    },
+    {
+    "id": 20,
+    "nombre": "Abrochadora de Mesa",
+    "categoria": "útiles",
+    "precio": 48,
+    "activo": true,
+    "descripcion": "Cuerpo metálico, capacidad para 20 hojas.",
+    "imagen": "https://picsum.photos/id/121/400/300"
+    }
+]
