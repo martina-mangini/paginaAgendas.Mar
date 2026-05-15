@@ -1,0 +1,12 @@
+#contenedor-carrito {
+    display: flex; 
+    flex-direction: row; 
+    flex-wrap: wrap; 
+    gap: 20px; 
+    align-items: flex-start;
+    justify-content: space-evenly;
+}
+
+#contenedor-carrito > * {
+    width: fit-content;
+}
