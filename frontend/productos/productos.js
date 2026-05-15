@@ -1,0 +1,114 @@
+class Producto{
+    id;
+    nombre;
+    categoria;
+    precio;
+    activo;
+    descripcion;
+    imagen;
+    cantidad;
+
+    constructor(id, nombre, categoria, precio, activo, descripcion, imagen){
+        if (typeof id === "number"){
+            this.id = id;
+        } else{
+            throw new Error("Error");
+        }
+
+        if (typeof nombre === "string"){
+            this.nombre = nombre;
+        } else{
+            throw new Error("Error");
+        }
+
+        if (typeof categoria === "string"){
+            this.categoria = categoria;
+        } else{
+            throw new Error("Error");
+        }
+
+        if (typeof precio === "number"){
+            this.precio = precio;
+        } else{
+            throw new Error("Error");
+        }
+
+        if (typeof activo === "boolean"){
+            this.activo = activo;
+        } else{
+            throw new Error("Error");
+        }
+
+        if (typeof descripcion === "string"){
+            this.descripcion = descripcion;
+        } else{
+            throw new Error("Error");
+        }  
+        
+        if (typeof imagen === "string"){
+            this.imagen = imagen;
+        } else{
+            throw new Error("Error");
+        }
+
+        this.cantidad = 0;
+    }
+
+    toJsonString(){
+        return JSON.stringify(this);
+    }
+
+    static createFromJsonString(productoJson){
+        return new Producto(
+            productoJson.id,
+            productoJson.nombre,
+            productoJson.categoria,
+            productoJson.precio,
+            productoJson.activo,
+            productoJson.descripcion,
+            productoJson.imagen
+        );
+    }
+
+    createHtmlElement(){
+        const divProducto = document.createElement("div");
+
+        const nombreElement = document.createElement("p");
+        const precioElement = document.createElement("p");
+        const descripcionElement = document.createElement("p");
+        const imgElement = document.createElement("img");
+        const btnIncrementar = document.createElement("button");
+        const btnDisminuir = document.createElement("button");
+        const cantidadInput = document.createElement("input");
+        const btnAgregar = document.createElement("button");
+        const idElement = document.createElement("p");
+        idElement.textContent = this.id;
+
+        nombreElement.textContent = this.nombre;
+        precioElement.textContent = "$" + this.precio;
+        descripcionElement.textContent = this.descripcion;
+        imgElement.src = this.imagen;
+        imgElement.width = 100;
+        btnIncrementar.textContent = "+";
+        btnDisminuir.textContent = "-";
+        btnAgregar.textContent = "Agregar";
+        cantidadInput.value = this.cantidad;
+
+        btnIncrementar.addEventListener("click", () => {
+            this.cantidad++; 
+            cantidadInput.value = this.cantidad; 
+            console.log(`Producto: ${this.nombre}, Nueva cantidad: ${this.cantidad}`);
+        })
+
+        btnDisminuir.addEventListener("click", () => {
+            if (this.cantidad > 0) {
+                this.cantidad--; 
+                cantidadInput.value = this.cantidad; 
+            }
+        })
+
+        divProducto.append(idElement, imgElement, nombreElement, precioElement, descripcionElement, btnDisminuir, cantidadInput, btnIncrementar, btnAgregar);
+
+        return divProducto;
+    }
+}

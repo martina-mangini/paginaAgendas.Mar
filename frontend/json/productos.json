@@ -22,7 +22,7 @@
     "nombre": "Agenda Minimalista Pocket",
     "categoria": "agendas",
     "precio": 45,
-    "activo": true,
+    "activo": false,
     "descripcion": "Tamaño A6, perfecta para llevar en el bolso o mochila.",
     "imagen": "https://picsum.photos/id/103/400/300"
     },
@@ -92,7 +92,7 @@
     {
     "id": 11,
     "nombre": "Set de Lápices de Colores x24",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 35,
     "activo": true,
     "descripcion": "Lápices graduados de alta resistencia y colores vibrantes.",
@@ -101,7 +101,7 @@
     {
     "id": 12,
     "nombre": "Cuaderno Universitario Rayado",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 28,
     "activo": true,
     "descripcion": "80 hojas, espiral doble metálico y margen reforzado.",
@@ -110,16 +110,16 @@
     {
     "id": 13,
     "nombre": "Resaltadores Pastel x6",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 42,
-    "activo": true,
+    "activo": false,
     "descripcion": "Punta biselada, no traspasan el papel.",
     "imagen": "https://picsum.photos/id/114/400/300"
     },
     {
     "id": 14,
     "nombre": "Bolígrafo de Gel Negro 0.5mm",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 12,
     "activo": true,
     "descripcion": "Escritura ultra suave y secado rápido.",
@@ -128,7 +128,7 @@
     {
     "id": 15,
     "nombre": "Regla Metálica 30cm",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 15,
     "activo": true,
     "descripcion": "Acero inoxidable con grabado láser duradero.",
@@ -137,7 +137,7 @@
     {
     "id": 16,
     "nombre": "Cartuchera de Dos Pisos",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 60,
     "activo": true,
     "descripcion": "Gran capacidad con elásticos organizadores internos.",
@@ -146,16 +146,16 @@
     {
     "id": 17,
     "nombre": "Corrector en Cinta",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 22,
-    "activo": true,
+    "activo": false,
     "descripcion": "Aplicación seca instantánea, permite escribir encima rápido.",
     "imagen": "https://picsum.photos/id/118/400/300"
     },
     {
     "id": 18,
     "nombre": "Goma de Borrar de Precisión",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 10,
     "activo": true,
     "descripcion": "No deja residuos y es libre de PVC.",
@@ -164,7 +164,7 @@
     {
     "id": 19,
     "nombre": "Set de Geometría Completo",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 33,
     "activo": true,
     "descripcion": "Incluye escuadra, transportador y compás metálico.",
@@ -173,7 +173,7 @@
     {
     "id": 20,
     "nombre": "Abrochadora de Mesa",
-    "categoria": "útiles",
+    "categoria": "utiles",
     "precio": 48,
     "activo": true,
     "descripcion": "Cuerpo metálico, capacidad para 20 hojas.",
