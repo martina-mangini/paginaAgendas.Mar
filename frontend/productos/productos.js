@@ -120,11 +120,8 @@ class Producto{
     }
 
     static guardar(producto) {
-
         const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
-
         productos.push(producto);
-
         localStorage.setItem("arrayCarrito", JSON.stringify(productos));
     }
 }
