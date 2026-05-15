@@ -107,8 +107,24 @@ class Producto{
             }
         })
 
+        btnAgregar.addEventListener("click", () => {
+            this.cantidad++; 
+            cantidadInput.value = this.cantidad; 
+            console.log(`Se agrego: ${this.nombre} por una cantidad de: ${this.cantidad} al carrito`);
+            Producto.guardar(this);
+        })
+
         divProducto.append(idElement, imgElement, nombreElement, precioElement, descripcionElement, btnDisminuir, cantidadInput, btnIncrementar, btnAgregar);
 
         return divProducto;
+    }
+
+    static guardar(producto) {
+
+        const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
+
+        productos.push(producto);
+
+        localStorage.setItem("arrayCarrito", JSON.stringify(productos));
     }
 }
