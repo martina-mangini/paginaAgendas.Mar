@@ -1,0 +1,56 @@
+@font-face {
+    font-family: "Gwendolyn";
+    src: url("Gwendolyn-Regular.ttf");
+}
+
+html[data-bs-theme="light"] nav,
+html[data-bs-theme="light"] footer{
+    background-color: #F2D9DE;
+}
+
+html[data-bs-theme="light"] main{
+    background-color: #F8EFF1;
+}
+
+
+html[data-bs-theme="dark"] nav,
+html[data-bs-theme="dark"] footer{
+    background-color: #2B1E22;
+}
+
+html[data-bs-theme="dark"] main{
+    background-color: #1B1517;
+}
+
+html[data-bs-theme="light"] #div-producto1,
+html[data-bs-theme="light"] #div-producto2{
+    background-color: #F2D9DE;
+    min-height: 350px;
+}
+
+html[data-bs-theme="dark"] #div-producto1,
+html[data-bs-theme="dark"] #div-producto2{
+    background-color: #2B1E22;
+    min-height: 350px;
+}
+
+html[data-bs-theme="dark"] h1{
+    color: #F2D9DE;
+}
+
+html[data-bs-theme="light"] h1{
+    color: #6F5B60;
+}
+
+.titulo-prod{
+    font-family: Gwendolyn;
+    font-size: 40px;
+}
+
+html[data-bs-theme="light"] #btn-inicio{
+    color: black;
+}
+
+html[data-bs-theme="dark"] #btn-inicio{
+    color: #dee2e6;
+}

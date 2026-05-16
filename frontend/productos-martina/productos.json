@@ -1,0 +1,192 @@
+[
+    {
+        "id": 1,
+        "nombre": "Agenda Perros-Rock",
+        "precio": 30000,
+        "descripcion": "Agenda personalizada con mascotas y un estilo sutil de rock.",
+        "imagen": "imagenesProductos/agendaperros.jpeg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 2,
+        "nombre": "Agenda Abuelas",
+        "precio": 10500,
+        "descripcion": "Agenda personalizada para regakar un recuerdo a las abuelas.",
+        "imagen": "imagenesProductos/agendaabuela.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 3,
+        "nombre": "Agenda Futbol",
+        "precio": 12000,
+        "descripcion": "Agenda personalizada con el equipo de futbol que mas te guste.",
+        "imagen": "imagenesProductos/agendafutbol.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 4,
+        "nombre": "Agenda Fonoaudiologa",
+        "precio": 25000,
+        "descripcion": "Agenda para fonoaudiologas , especial para turnos y anotaciones.",
+        "imagen": "imagenesProductos/agendafono.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 5,
+        "nombre": "Agenda con Inicial",
+        "precio": 9000,
+        "descripcion": "Agenda personalizada con la inicial de tu nombre, con el estilo que mas te guste.",
+        "imagen": "imagenesProductos/agendainicialnom.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 6,
+        "nombre": "Agenda Manicuras",
+        "precio": 24000,
+        "descripcion": "Agenda personalizada para manicuristas. Ideal para anotar turnos.",
+        "imagen": "imagenesProductos/agendanails.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 7,
+        "nombre": "Agenda Infantil",
+        "precio": 6500,
+        "descripcion": "Agenda personalizada para los mas chiquitos. Ideal para dibujar y divertirse.",
+        "imagen": "imagenesProductos/agendanenes.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 8,
+        "nombre": "Agenda Prestamistas",
+        "precio": 22500,
+        "descripcion": "Agenda personalizada especial para quienes se encargan de otorgar prestamos.",
+        "imagen": "imagenesProductos/agendaprestamos.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 9,
+        "nombre": "Agenda Personalizada - tematica El Principito",
+        "precio": 11600,
+        "descripcion": "Agenda personalizada para quienes son fanaticos de la pelicula del principito. Incluye ojoas personalizadas con el personaje, y tematica del mismo, a tu gusto",
+        "imagen": "imagenesProductos/agendaprincipito.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 10,
+        "nombre": "Agenda Universitaria",
+        "precio": 15000,
+        "descripcion": "Agenda personalizada para univesitarios. Especial para anotar fechas importantes.",
+        "imagen": "imagenesProductos/agendauniversitaria.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 11,
+        "nombre": "Agenda Anotador",
+        "precio": 9580,
+        "descripcion": "Anotador personalizado con iman para pegar en la heladera de tu hogar.",
+        "imagen": "imagenesProductos/anotador.jpg",
+        "categoria": "agendas"
+    },
+
+
+    {
+        "id": 12,
+        "nombre": "Agenda Transparente",
+        "precio": 18500,
+        "descripcion": "Agenda personalizada con tapas transparentes y destellos de brillo del tono y estio que mas te guste .",
+        "imagen": "imagenesProductos/agendatransparente.jpg",
+        "categoria": "agendas"
+    },
+
+    {
+        "id": 13,
+        "nombre": "Post-it",
+        "precio": 5600,
+        "descripcion": "Post-it color pastel (rosa,verde y celeste)",
+        "imagen": "imagenesProductos/post.jpeg",
+        "categoria": "escolares"
+    },
+
+    {
+        "id": 14,
+        "nombre": "Regla",
+        "precio": 2000,
+        "descripcion": "Reglas transparentes de 15cm.",
+        "imagen": "imagenesProductos/reglas.jpg",
+        "categoria": "escolares"
+    },
+
+
+    {
+        "id": 15,
+        "nombre": "Clips",
+        "precio": 10500,
+        "descripcion": "Set de clips de metal violeta para hojas.",
+        "imagen": "imagenesProductos/clips.jpeg",
+        "categoria": "escolares"
+    },
+
+    {
+        "id": 16,
+        "nombre": "Sacapunta",
+        "precio": 900,
+        "descripcion": "Sacapuntas estilo tachito, de plastico,color violeta",
+        "imagen": "imagenesProductos/sacapunta.jpeg",
+        "categoria": "escolares"
+    },
+
+    {
+        "id": 17,
+        "nombre": "Mochila",
+        "precio": 35000,
+        "descripcion": "Mochila violeta con colgantes.",
+        "imagen": "imagenesProductos/mochila.jpeg",
+        "categoria": "escolares"
+    },
+
+    {
+        "id": 18,
+        "nombre": "Cartuchera",
+        "precio": 15000,
+        "descripcion": "Cartuchera rosa, de una tres divisiones. Tala impermeable.",
+        "imagen": "imagenesProductos/cartuchera.jpeg",
+        "categoria": "escolares"
+    },
+
+    {
+        "id": 19,
+        "nombre": "Calculadora",
+        "precio": 3500,
+        "descripcion": "Mini calculadora violeta",
+        "imagen": "imagenesProductos/calculadora.jpeg",
+        "categoria": "escolares"
+    },
+
+    {
+        "id": 20,
+        "nombre": "Abrochadora",
+        "precio": 12000,
+        "descripcion": "Abrochadoras colores pastel",
+        "imagen": "imagenesProductos/abrochadora.jpeg",
+        "categoria": "escolares"
+    },
+
+    {
+        "id": 21,
+        "nombre": "Combo Escolar",
+        "precio": 56000,
+        "descripcion": "Combo con todos los utiles incluidos",
+        "imagen": "imagenesProductos/combo1.jpeg",
+        "categoria": "escolares"
+    }
+]
