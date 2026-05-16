@@ -108,9 +108,6 @@ class Producto{
         })
 
         btnAgregar.addEventListener("click", () => {
-            this.cantidad++; 
-            cantidadInput.value = this.cantidad; 
-            console.log(`Se agrego: ${this.nombre} por una cantidad de: ${this.cantidad} al carrito`);
             Producto.guardar(this);
         })
 
@@ -121,7 +118,16 @@ class Producto{
 
     static guardar(producto) {
         const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
-        productos.push(producto);
+    
+        const prodRepetido = productos.find(p => p.id === producto.id);
+        
+        if (prodRepetido) {
+            prodRepetido.cantidad += producto.cantidad;
+        } 
+        if (!prodRepetido && producto.cantidad > 0) {
+            productos.push(producto);
+        }
+        
         localStorage.setItem("arrayCarrito", JSON.stringify(productos));
     }
 }
