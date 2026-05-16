@@ -6,7 +6,8 @@ function traerProductos() {
 
     carrito.forEach(producto => {
         const instancia = Producto.createFromJsonString(producto);
-        divCarrito.appendChild(instancia.createHtmlElement());
+        instancia.cantidad = producto.cantidad; 
+        divCarrito.appendChild(instancia.createCartHtmlElement());
     });
 
 }

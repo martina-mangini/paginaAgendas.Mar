@@ -116,15 +116,46 @@ class Producto{
         return divProducto;
     }
 
+    createCartHtmlElement(){
+        const divProducto = document.createElement("div");
+
+        const nombreElement = document.createElement("p");
+        const precioElement = document.createElement("p");
+        const descripcionElement = document.createElement("p");
+        const imgElement = document.createElement("img");
+        const cantidadElement = document.createElement("p");
+        const btnEliminar = document.createElement("button");
+
+        nombreElement.textContent = this.nombre;
+        precioElement.textContent = "$" + this.precio;
+        descripcionElement.textContent = this.descripcion;
+        imgElement.src = this.imagen;
+        imgElement.width = 100;
+        cantidadElement.textContent = `Cantidad: ${this.cantidad}` ;
+        btnEliminar.textContent = "Eliminar";
+
+        btnEliminar.addEventListener("click", () => {
+            const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
+    
+            const carritoActualizado = productos.filter(p => p.id !== this.id);
+            localStorage.setItem("arrayCarrito", JSON.stringify(carritoActualizado));
+            divProducto.remove();
+        })
+
+        divProducto.append(imgElement, nombreElement, precioElement, descripcionElement,cantidadElement, btnEliminar);
+
+        return divProducto;
+    }
+
     static guardar(producto) {
         const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
     
-        const prodRepetido = productos.find(p => p.id === producto.id);
+        const carritoActualizado = productos.find(p => p.id === producto.id);
         
-        if (prodRepetido) {
-            prodRepetido.cantidad += producto.cantidad;
+        if (carritoActualizado) {
+            carritoActualizado.cantidad += producto.cantidad;
         } 
-        if (!prodRepetido && producto.cantidad > 0) {
+        if (!carritoActualizado && producto.cantidad > 0) {
             productos.push(producto);
         }
         
