@@ -124,6 +124,7 @@ class Producto{
         const descripcionElement = document.createElement("p");
         const imgElement = document.createElement("img");
         const cantidadElement = document.createElement("p");
+        const subtotalElement = document.createElement("p");
         const btnEliminar = document.createElement("button");
 
         nombreElement.textContent = this.nombre;
@@ -132,6 +133,7 @@ class Producto{
         imgElement.src = this.imagen;
         imgElement.width = 100;
         cantidadElement.textContent = `Cantidad: ${this.cantidad}` ;
+        subtotalElement.textContent = `Subtotal: ${this.precio * this.cantidad}` ;
         btnEliminar.textContent = "Eliminar";
 
         btnEliminar.addEventListener("click", () => {
@@ -142,7 +144,7 @@ class Producto{
             divProducto.remove();
         })
 
-        divProducto.append(imgElement, nombreElement, precioElement, descripcionElement,cantidadElement, btnEliminar);
+        divProducto.append(imgElement, nombreElement, precioElement, descripcionElement,cantidadElement,subtotalElement, btnEliminar);
 
         return divProducto;
     }
