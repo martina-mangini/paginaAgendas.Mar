@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket PDF</title>
+</head>
+<body>
+    <h1 style="text-align: center; font-family: 'Courier New', Courier, monospace;">GRACIAS POR SU COMPRA!</h1>
+    <p style="text-align: center; font-style: oblique">Pulse "Imprimir PDF" para descargar su comprobante de compra.</p>
+    <hr>
+    <p style="text-align: center; font-style: oblique">Pulse "Volver al inicio" para volver a nuestra pagina de inicio y reiniciar el proceso de compra.</p>
+
+
+    <div style="border: 15px solid rgb(187, 152, 219); padding: 20px; display: flex; justify-content: space-around;">
+        <button id="btn_reiniciar" style="background-color: rgb(230, 219, 240);">Volver al inicio</button>
+        <button id="btn_pdf" style="background-color: rgb(230, 219, 240);">Imprimir PDF</button>
+    </div>
+    
+
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+
+    <script src="ticket.js"></script>
+</body>
+</html> 

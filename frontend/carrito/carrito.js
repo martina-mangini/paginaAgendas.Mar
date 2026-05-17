@@ -1,10 +1,12 @@
 const divCarrito = document.getElementById("contenedor-carrito");
 const divDetalleCompra = document.getElementById("detalle_compra");
+const totalElement = document.createElement("p");
+const btnComprar = document.getElementById("btn_comprar");
+let totalGeneral = 0;
 
 function traerProductos() {
 
     const carrito = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
-    let totalGeneral = 0;
 
     carrito.forEach(producto => {
         const instancia = Producto.createFromJsonString(producto);
@@ -13,10 +15,13 @@ function traerProductos() {
         divCarrito.appendChild(instancia.createCartHtmlElement());
     });
 
-    const totalElement = document.createElement("p");
     totalElement.textContent = `Total General: $${totalGeneral}`;
     divDetalleCompra.appendChild(totalElement);
 }
 
+btnComprar.addEventListener("click", () => {
+    localStorage.setItem("totalCompra", totalGeneral);
+    window.location.replace("../ticket/index.html");
+});
 
 traerProductos();

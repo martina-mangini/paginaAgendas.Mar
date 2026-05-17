@@ -1,0 +1,66 @@
+const { jsPDF } = window.jspdf;
+
+const btnReiniciar = document.getElementById("btn_reiniciar");
+const btnImprimirPdf = document.getElementById("btn_pdf");
+
+
+btnReiniciar.addEventListener("click", () => {
+
+    const nombreUsuario = localStorage.removeItem("usuario");
+    const totalCompra = localStorage.removeItem("totalCompra");
+    const carrito = localStorage.removeItem("arrayCarrito");
+    window.location.replace("../bienvenida/index.html");
+});
+
+btnImprimirPdf.addEventListener("click", () => {
+
+    const nombreUsuario = localStorage.getItem("usuario");
+    const totalCompra = localStorage.getItem("totalCompra");
+    const carrito = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
+    const pdfCompra = new jsPDF({
+        
+    });
+
+    pdfCompra.setFont("courier", "bold"); 
+    pdfCompra.setDrawColor(0, 0, 0);
+    pdfCompra.setLineWidth(0.3);
+
+    let y = 40;
+
+    pdfCompra.addImage("../bienvenida/logo.png", "PNG", 25, 0, 150, 30)
+
+    y += 10;
+
+    pdfCompra.setFontSize(18);
+    pdfCompra.text("FACTURA B", 90, y);
+    y += 15;
+
+    pdfCompra.setFontSize(14);
+    pdfCompra.text(`Cliente: ${nombreUsuario}`, 10, y);
+    y += 6;
+
+    pdfCompra.line(10, y, 200, y);
+    y += 8;
+
+    pdfCompra.setFontSize(18);
+    pdfCompra.text("Resumen de Compra", 10, y);
+    y += 8;
+
+    pdfCompra.setFontSize(14);
+    carrito.forEach(producto => {
+        pdfCompra.text(`- ${producto.nombre}`, 10, y);
+        pdfCompra.text(`x${producto.cantidad}`, 115, y);
+        pdfCompra.text(`$${producto.precio * producto.cantidad}`, 160, y);
+        y += 7;
+    });
+
+    y += 3;
+    pdfCompra.line(10, y, 200, y);
+    y += 8;
+
+    pdfCompra.setFontSize(18);
+    pdfCompra.text(`TOTAL:`, 10, y);
+    pdfCompra.text(`$${totalCompra}.00`, 160, y);
+
+    pdfCompra.save(`Ticket-${nombreUsuario}.pdf`);
+});
