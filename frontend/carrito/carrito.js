@@ -20,8 +20,40 @@ function traerProductos() {
 }
 
 btnComprar.addEventListener("click", () => {
-    localStorage.setItem("totalCompra", totalGeneral);
-    window.location.replace("../ticket/index.html");
+    advertenciaFinalizarCompraModal();
 });
 
 traerProductos();
+
+function advertenciaFinalizarCompraModal(){
+    const fondoElement = document.createElement("div");
+    fondoElement.id = "contenedor-ventana-modal";
+
+    const ventanaElement = document.createElement("div");
+    ventanaElement.id = "ventana-modal";
+
+    const textoElement = document.createElement("p");
+    textoElement.textContent = "Desea finalizar la compra?"
+
+    const finalizarBtn = document.createElement("button");
+    finalizarBtn.textContent = "Finalizar";
+    finalizarBtn.className = "btn-modal";
+
+    const cancelarBtn = document.createElement("button");
+    cancelarBtn.textContent = "Cancelar";
+    cancelarBtn.className = "btn-modal";
+
+    finalizarBtn.addEventListener("click", () => {
+        localStorage.setItem("totalCompra", totalGeneral);
+        window.location.replace("../ticket/index.html");
+    })
+
+    cancelarBtn.addEventListener("click", () => {
+        fondoElement.remove();
+    })
+
+    ventanaElement.append(textoElement, cancelarBtn, finalizarBtn);
+    fondoElement.append(ventanaElement);
+    document.body.append(fondoElement);
+    
+}
