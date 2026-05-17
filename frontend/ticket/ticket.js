@@ -17,6 +17,7 @@ btnImprimirPdf.addEventListener("click", () => {
     const nombreUsuario = localStorage.getItem("usuario");
     const totalCompra = localStorage.getItem("totalCompra");
     const carrito = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
+    const fechaActual = new Date().toLocaleDateString('es-AR');
     const pdfCompra = new jsPDF({
         
     });
@@ -37,6 +38,7 @@ btnImprimirPdf.addEventListener("click", () => {
 
     pdfCompra.setFontSize(14);
     pdfCompra.text(`Cliente: ${nombreUsuario}`, 10, y);
+    pdfCompra.text(`Fecha: ${fechaActual}`, 140, y);
     y += 6;
 
     pdfCompra.line(10, y, 200, y);
