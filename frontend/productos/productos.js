@@ -92,12 +92,18 @@ class Producto{
         btnIncrementar.textContent = "+";
         btnDisminuir.textContent = "-";
         btnAgregar.textContent = "Agregar";
+        cantidadInput.type = "number";
+        cantidadInput.min = 0;
         cantidadInput.value = this.cantidad;
+
+        cantidadInput.addEventListener("input", () => {
+            cantidadInput.value = cantidadInput.value.replace(/[^0-9]/g, '');
+            this.cantidad = parseInt(cantidadInput.value) || 0;
+        });
 
         btnIncrementar.addEventListener("click", () => {
             this.cantidad++; 
-            cantidadInput.value = this.cantidad; 
-            console.log(`Producto: ${this.nombre}, Nueva cantidad: ${this.cantidad}`);
+            cantidadInput.value = this.cantidad;
         })
 
         btnDisminuir.addEventListener("click", () => {
@@ -142,6 +148,7 @@ class Producto{
             const carritoActualizado = productos.filter(p => p.id !== this.id);
             localStorage.setItem("arrayCarrito", JSON.stringify(carritoActualizado));
             divProducto.remove();
+
         })
 
         divProducto.append(imgElement, nombreElement, precioElement, descripcionElement,cantidadElement,subtotalElement, btnEliminar);
