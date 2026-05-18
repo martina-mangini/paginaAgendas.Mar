@@ -1,0 +1,34 @@
+#contenedor-ventana-modal {
+    position: fixed;
+    top: 0;
+    left: 0; 
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6); 
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#ventana-modal {
+    background-color: #e7e7e7;
+    padding: 30px 50px;
+    border-radius: 10px;
+    text-align: center; 
+}
+
+.btn-modal {
+    margin: 0 10px;
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #bcbaba;
+    font-weight: bold;
+    color: #333;
+}
+
+.btn-modal:hover {
+    background-color: #fcfeff;
+}
