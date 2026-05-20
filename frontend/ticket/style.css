@@ -1,0 +1,29 @@
+html[data-bs-theme="light"] nav,
+html[data-bs-theme="light"] footer{
+    background-color: #F2D9DE;
+}
+
+html[data-bs-theme="light"] main{
+    background-color: #F8EFF1;
+}
+
+html[data-bs-theme="dark"] nav,
+html[data-bs-theme="dark"] footer{
+    background-color: #2B1E22;
+}
+
+html[data-bs-theme="dark"] main{
+    background-color: #1B1517;
+}
+
+html[data-bs-theme="dark"] #bienvenida-text{
+    color: #F2D9DE;
+}
+
+html[data-bs-theme="light"] #btn-inicio{
+    color: black;
+}
+
+html[data-bs-theme="dark"] #btn-inicio{
+    color: #dee2e6;
+}
