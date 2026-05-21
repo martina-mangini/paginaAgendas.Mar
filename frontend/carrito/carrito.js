@@ -8,12 +8,12 @@ function traerProductos() {
 
     const carrito = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
 
-    carrito.forEach(producto => {
-        const instancia = Producto.createFromJsonString(producto);
-        instancia.cantidad = producto.cantidad;
-        totalGeneral += producto.precio * producto.cantidad;
-        divCarrito.appendChild(instancia.createCartHtmlElement());
-    });
+        carrito.forEach(producto => {
+            const instancia = Producto.createFromJsonString(producto);
+            instancia.cantidad = producto.cantidad;
+            totalGeneral += producto.precio * producto.cantidad;
+            divCarrito.appendChild(instancia.createCartHtmlElement());
+        });
 
     totalElement.textContent = `Total General: $${totalGeneral}`;
     divDetalleCompra.appendChild(totalElement);
@@ -57,3 +57,43 @@ function advertenciaFinalizarCompraModal(){
     document.body.append(fondoElement);
     
 }
+
+function advertenciaVolverInicioModal(){
+    const fondoElement = document.createElement("div");
+    fondoElement.id = "contenedor-ventana-modal";
+
+    const ventanaElement = document.createElement("div");
+    ventanaElement.id = "ventana-modal";
+
+    const textoElement = document.createElement("p");
+    textoElement.textContent = "Desea volver a la pagina de inicio? Esto borrara los datos guardados del carrito y nombre ingresado."
+
+    const confirmarBtn = document.createElement("button");
+    confirmarBtn.textContent = "Confirmar";
+    confirmarBtn.className = "btn-modal";
+
+    const cancelarBtn = document.createElement("button");
+    cancelarBtn.textContent = "Cancelar";
+    cancelarBtn.className = "btn-modal";
+
+    confirmarBtn.addEventListener("click", () => {
+        const nombreUsuario = localStorage.removeItem("usuario");
+        const totalCompra = localStorage.removeItem("totalCompra");
+        const carrito = localStorage.removeItem("arrayCarrito");
+        window.location.replace("../bienvenida/index.html");
+    })
+
+    cancelarBtn.addEventListener("click", () => {
+        fondoElement.remove();
+    })
+
+    ventanaElement.append(textoElement, cancelarBtn, confirmarBtn);
+    fondoElement.append(ventanaElement);
+    document.body.append(fondoElement);
+}
+
+const botonInicio = document.querySelector(".btn-inicio");
+
+botonInicio.addEventListener("click", () => {
+    advertenciaVolverInicioModal();
+    });

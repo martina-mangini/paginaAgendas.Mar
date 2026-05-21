@@ -89,3 +89,11 @@ btnAnteriorUtiles.addEventListener("click", () => {
     }
 });
 
+const botonInicio = document.querySelector(".btn-inicio");
+
+if (botonInicio) {
+    botonInicio.addEventListener("click", () => {
+        advertenciaVolverInicioModal();
+    });
+}
+

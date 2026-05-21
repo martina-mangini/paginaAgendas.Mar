@@ -72,6 +72,7 @@ class Producto{
 
     createHtmlElement(){
         const divProducto = document.createElement("div");
+        divProducto.className = "card h-100 shadow-sm border-0";
 
         const nombreElement = document.createElement("p");
         const precioElement = document.createElement("p");
@@ -84,17 +85,42 @@ class Producto{
         const idElement = document.createElement("p");
         idElement.textContent = this.id;
 
+        divProducto.className = "card-body d-flex flex-column text-center p-2";
+
         nombreElement.textContent = this.nombre;
+        nombreElement.className = "card-title text-truncate m-0";
+
         precioElement.textContent = "$" + this.precio;
+        precioElement.className = "fw-bold mb-1 mt-1";
+
         descripcionElement.textContent = this.descripcion;
+        descripcionElement.className = "card-text small text-muted mb-2 text-truncate d-none d-md-block";
+
         imgElement.src = this.imagen;
         imgElement.width = 100;
+        imgElement.className = "card-img-top p-2";
+        imgElement.style.maxHeight = "100px";
+        imgElement.style.objectFit = "contain";
+
+        const contenedorBotones = document.createElement("div");
+        contenedorBotones.className = "input-group input-group-sm mb-2 mt-auto";
+
         btnIncrementar.textContent = "+";
+        btnIncrementar.className = "btn btn-outline-secondary";
+
         btnDisminuir.textContent = "-";
+        btnDisminuir.className = "btn btn-outline-secondary";
+
         btnAgregar.textContent = "Agregar";
+        btnAgregar.className = "btn btn-outline-secondary btn-sm w-100";
+        btnAgregar.innerHTML = '<i class="bi bi-cart-plus"></i> Agregar';
+
         cantidadInput.type = "number";
         cantidadInput.min = 0;
         cantidadInput.value = this.cantidad;
+        cantidadInput.className = "form-control text-center";
+
+        contenedorBotones.append(btnDisminuir, cantidadInput, btnIncrementar);
 
         cantidadInput.addEventListener("input", () => {
             cantidadInput.value = cantidadInput.value.replace(/[^0-9]/g, '');
@@ -117,7 +143,7 @@ class Producto{
             Producto.guardar(this);
         })
 
-        divProducto.append(idElement, imgElement, nombreElement, precioElement, descripcionElement, btnDisminuir, cantidadInput, btnIncrementar, btnAgregar);
+        divProducto.append(idElement, imgElement, nombreElement, precioElement, descripcionElement, contenedorBotones, btnAgregar);
 
         return divProducto;
     }
@@ -204,12 +230,4 @@ function advertenciaVolverInicioModal(){
     ventanaElement.append(textoElement, cancelarBtn, confirmarBtn);
     fondoElement.append(ventanaElement);
     document.body.append(fondoElement);
-}
-
-const botonInicio = document.getElementById("botonInicio");
-
-if (botonInicio) {
-    botonInicio.addEventListener("click", () => {
-        advertenciaVolverInicioModal();
-    });
 }
