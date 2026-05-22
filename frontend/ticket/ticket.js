@@ -28,7 +28,7 @@ btnImprimirPdf.addEventListener("click", () => {
 
     let y = 40;
 
-    pdfCompra.addImage("../bienvenida/logo.png", "PNG", 25, 0, 150, 30)
+    pdfCompra.addImage("../images/logo.png", "PNG", 25, 0, 150, 30)
 
     y += 10;
 
