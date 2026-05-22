@@ -1,4 +1,4 @@
-const cantidadMostrar = 3;
+const cantidadMostrar = obtenerCantidadMostrar();;
 let indiceAgendas = 0;
 let indiceUtiles = 0;
 
@@ -97,3 +97,28 @@ if (botonInicio) {
     });
 }
 
+function obtenerCantidadMostrar(){
+
+    if(window.innerWidth <= 768){
+        return 1;
+    }else{
+        return 3;
+    }
+}
+
+window.addEventListener("resize", () => {
+
+    mostrarProductos(
+        "contenedor-agendas",
+        productosAgendas,
+        obtenerCantidadMostrar(),
+        indiceAgendas
+    )
+
+    mostrarProductos(
+        "contenedor-utiles",
+        productosUtiles,
+        obtenerCantidadMostrar(),
+        indiceUtiles
+    )
+})
