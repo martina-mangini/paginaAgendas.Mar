@@ -141,6 +141,7 @@ class Producto{
 
         btnAgregar.addEventListener("click", () => {
             Producto.guardar(this);
+            cantidadInput.value = 0;
         })
 
         divProducto.append(idElement, imgElement, nombreElement, precioElement, descripcionElement, contenedorBotones, btnAgregar);
@@ -158,6 +159,9 @@ class Producto{
         const cantidadElement = document.createElement("p");
         const subtotalElement = document.createElement("p");
         const btnEliminar = document.createElement("button");
+        const btnIncrementar = document.createElement("button");
+        const btnDisminuir = document.createElement("button");
+        const contenedorBotones = document.createElement("div");
 
         nombreElement.textContent = this.nombre;
         precioElement.textContent = "$" + this.precio;
@@ -173,11 +177,46 @@ class Producto{
     
             const carritoActualizado = productos.filter(p => p.id !== this.id);
             localStorage.setItem("arrayCarrito", JSON.stringify(carritoActualizado));
+            totalGeneral -= this.precio * this.cantidad;
+            totalElement.textContent = `Total General: $${totalGeneral}`;
             divProducto.remove();
 
         })
 
-        divProducto.append(imgElement, nombreElement, precioElement, descripcionElement,cantidadElement,subtotalElement, btnEliminar);
+        btnIncrementar.textContent = "+";
+        btnIncrementar.className = "btn btn-outline-secondary";
+        contenedorBotones.className = "mb-2 mt-auto justify-content-center";
+
+        btnDisminuir.textContent = "-";
+        btnDisminuir.className = "btn btn-outline-secondary";
+
+        btnIncrementar.addEventListener("click", () => {
+            this.cantidad++; 
+            cantidadElement.textContent = `Cantidad: ${this.cantidad}`;
+            subtotalElement.textContent = `Subtotal: ${this.precio * this.cantidad}`;
+            totalGeneral += this.precio * 1;
+            totalElement.textContent = `Total General: $${totalGeneral}`;
+            Producto.actualizarLocal(this.id, this.cantidad);
+        })
+
+        btnDisminuir.addEventListener("click", () => {
+            if (this.cantidad > 0) {
+                this.cantidad--; 
+                totalGeneral -= this.precio * 1;           
+            } 
+
+            if (this.cantidad === 0){
+                divProducto.remove();
+            }
+            cantidadElement.textContent = `Cantidad: ${this.cantidad}`;
+            subtotalElement.textContent = `Subtotal: ${this.precio * this.cantidad}`;
+            totalElement.textContent = `Total General: $${totalGeneral}`;
+            Producto.actualizarLocal(this.id, this.cantidad);
+        })
+
+        contenedorBotones.append(btnDisminuir, btnEliminar, btnIncrementar);
+
+        divProducto.append(imgElement, nombreElement, precioElement, descripcionElement,cantidadElement,subtotalElement, contenedorBotones);
 
         return divProducto;
     }
@@ -195,6 +234,21 @@ class Producto{
         }
         
         localStorage.setItem("arrayCarrito", JSON.stringify(productos));
+    }
+
+    static actualizarLocal(idProducto, nuevaCantidad) {
+        const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
+        
+        if (nuevaCantidad === 0) {
+            const carritoActualizado = productos.filter(p => p.id !== idProducto);
+            localStorage.setItem("arrayCarrito", JSON.stringify(carritoActualizado));
+        } else {
+            const producto = productos.find(p => p.id === idProducto);
+            if (producto) {
+                producto.cantidad = nuevaCantidad;
+                localStorage.setItem("arrayCarrito", JSON.stringify(productos));
+            }
+        }
     }
 }
 

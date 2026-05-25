@@ -1,4 +1,4 @@
-const cantidadMostrar = obtenerCantidadMostrar();;
+const cantidadMostrar = 3
 let indiceAgendas = 0;
 let indiceUtiles = 0;
 
@@ -46,6 +46,9 @@ async function mostrarProductos(ubicacion, listaProductos, cantidad, inicio){
 
     const fin = inicio + cantidad;
     for(let i = inicio; i < fin; i++){
+        if (!listaProductos[i]){
+            break;
+        }
         const divProducto = listaProductos[i].createHtmlElement();
         divProductos.append(divProducto);
     }
@@ -96,29 +99,3 @@ if (botonInicio) {
         advertenciaVolverInicioModal();
     });
 }
-
-function obtenerCantidadMostrar(){
-
-    if(window.innerWidth <= 768){
-        return 1;
-    }else{
-        return 3;
-    }
-}
-
-window.addEventListener("resize", () => {
-
-    mostrarProductos(
-        "contenedor-agendas",
-        productosAgendas,
-        obtenerCantidadMostrar(),
-        indiceAgendas
-    )
-
-    mostrarProductos(
-        "contenedor-utiles",
-        productosUtiles,
-        obtenerCantidadMostrar(),
-        indiceUtiles
-    )
-})
