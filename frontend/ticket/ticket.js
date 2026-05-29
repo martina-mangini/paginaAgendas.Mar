@@ -2,6 +2,7 @@ const { jsPDF } = window.jspdf;
 
 const btnReiniciar = document.getElementById("btn_reiniciar");
 const btnImprimirPdf = document.getElementById("btn_pdf");
+const divTicket = document.getElementById("ticket-visual");
 
 
 btnReiniciar.addEventListener("click", () => {
@@ -11,6 +12,23 @@ btnReiniciar.addEventListener("click", () => {
     const carrito = localStorage.removeItem("arrayCarrito");
     window.location.replace("../bienvenida/index.html");
 });
+
+window.addEventListener("DOMContentLoaded", () => {
+    const nombreUsuario = localStorage.getItem("usuario");
+    const totalCompra = localStorage.getItem("totalCompra");
+    const carrito = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
+    const fecha = new Date();
+
+    divTicket.innerHTML = `
+        <h2>FACTURA B</h2>
+        <p>Cliente: ${nombreUsuario}</p>
+        <p>Fecha: ${fecha.toLocaleDateString()}</p>
+        ${carrito.map(p => `<p>${p.nombre} x${p.cantidad} - $${p.precio * p.cantidad}</p>`).join("")}
+        <hr>
+        <h3>TOTAL: $${totalCompra}.00</h3>
+    `;
+});
+
 
 btnImprimirPdf.addEventListener("click", () => {
 
@@ -66,3 +84,4 @@ btnImprimirPdf.addEventListener("click", () => {
 
     pdfCompra.save(`Ticket-${nombreUsuario}.pdf`);
 });
+
