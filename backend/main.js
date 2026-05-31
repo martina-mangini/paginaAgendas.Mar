@@ -1,0 +1,120 @@
+// 1. Import / require
+const express = require("express");
+const { Sequelize, DataTypes } = require("sequelize");
+
+// 2.Inicializacion
+const app = express();
+
+// DB - Usando metodo de sequelize
+// const conexion = new Sequelize("backend", "root", "", {host: "127.0.0.1", dialect: "mysql", port:"3306"});
+
+// DB - Conexion string
+// '{dialect}://{usuario}:{contraseña}@{host}:{puerto}/{nombreDB}'
+// 'mysql://root:@localhost:3306/backend'
+const conexion = new Sequelize("mysql://root:@localhost:3306/backend");
+
+//CONECTAR CON BD - PRESINCIBLE -> solo sirve para verificar la conexion correcta
+(async () => {
+    try {
+        await conexion.authenticate();
+        console.log("Conexion exitosa a la BD");
+    } catch(error) {
+        console.error("No se pudo conectar a la base de datos", error);
+    }
+})();
+
+//Config
+app.use(express.json());
+
+// MODELO - ENTIDAD
+// Producto -> { id, nombre, categoria, precio, activo, descripcion, imagen }
+// id -> autoIncrement: true, unique: true, allowNull: false, primaryKey: true (PARA LAS VENTAS O PEDIDOS)
+
+const ProductoModel = conexion.define("Producto", {
+    id: {
+        type: DataTypes.INTEGER,
+        unique: true, 
+        primaryKey: true,
+    },
+    nombre: {
+        type: DataTypes.STRING,
+    },
+    categoria: {
+        type: DataTypes.STRING,
+    },
+    precio: {
+        type: DataTypes.INTEGER,
+    },
+    activo: {
+        type: DataTypes.BOOLEAN,
+    },
+    descripcion: {
+        type: DataTypes.STRING,
+    },
+    imagen: {
+        type: DataTypes.STRING,
+    }
+});
+
+//SINCRONIZAR MODELO CON BD
+(async () => {
+    await ProductoModel.sync();
+})();
+
+app.get("/productos", async (req, res) => {
+    const productos = await ProductoModel.findAll();
+    res.send(productos);
+});
+
+app.get("/productos/:id", async (req, res) => {
+    const producto = await ProductoModel.findByPk(req.params.id);
+    res.send(producto);
+});
+
+app.post("/productos", async (req, res) => {
+
+    const id = req.body.id;
+    const nombre = req.body.nombre;
+    const categoria = req.body.categoria;
+    const precio = req.body.precio;
+    const activo = req.body.activo;
+    const descripcion = req.body.descripcion;
+    const imagen = req.body.imagen;
+
+    const productoCreado = await ProductoModel.create({
+        id: id,
+        nombre: nombre,
+        categoria: categoria,
+        precio: precio,
+        activo: activo,
+        descripcion: descripcion,
+        imagen: imagen,
+    });
+
+    res.send(productoCreado);
+});
+
+app.put("/productos/:id", async (req, res) => {
+    
+    const {nombre,categoria,precio,activo,descripcion,imagen} = req.body;
+    const {id} = req.params;
+
+    const modificado = await ProductoModel.update(
+        {nombre,categoria,precio,activo,descripcion,imagen},
+        {where: {id} }
+    );
+
+    res.send(modificado);
+});
+
+app.delete("/productos/:id", async (req, res) => {
+    const {id} = req.params;
+
+    const eliminado = await ProductoModel.destroy({where: {id} });
+
+    res.send(eliminado)
+});
+
+app.listen(3000, () => {
+    console.log("Se levanto el servidor")
+});
