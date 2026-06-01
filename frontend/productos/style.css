@@ -10,7 +10,17 @@ body{
 }
 
 main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     flex: 1;
+    text-align: center;
+}
+
+.seccion{
+    margin-top: 30px;
+    width: 95%;
+    border-radius: 20px;
 }
 
 /* Ventana modal */
@@ -79,7 +89,25 @@ html[data-bs-theme="dark"] #btn-inicio{
     color: #dee2e6;
 }
 
+html[data-bs-theme="light"] .seccion{
+    background-color: #F2D9DE;
+}
+
+html[data-bs-theme="dark"] .seccion{
+    background-color: #2B1E22;
+}
+
 .contenedor-botones-ant-sig{
     display: flex;
     justify-content: center;
+}
+
+h3{
+    font-family: PlayfairDisplay-VariableFont_wght;
+    padding: 10px;
+}
+
+@font-face {
+    font-family: "PlayfairDisplay-VariableFont_wgh";
+    src: url("PlayfairDisplay-VariableFont_wgh.ttf");
 }
