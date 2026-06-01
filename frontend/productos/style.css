@@ -102,6 +102,22 @@ html[data-bs-theme="dark"] .seccion{
     justify-content: center;
 }
 
+html[data-bs-theme="light"] .btn-inicio{
+    color: black;
+}
+
+html[data-bs-theme="dark"] .btn-inicio{
+    color: white;
+}
+
+html[data-bs-theme="light"] #boton-nav-carrito{
+    color: black;
+}
+
+html[data-bs-theme="dark"] #boton-nav-carrito{
+    color: white;
+}
+
 h3{
     font-family: PlayfairDisplay-VariableFont_wght;
     padding: 10px;
