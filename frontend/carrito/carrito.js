@@ -4,6 +4,7 @@ const totalElement = document.getElementById("totalGeneral");
 const btnComprar = document.getElementById("boton_comprar");
 let totalGeneral = 0;
 
+
 function traerProductos() {
 
     const carrito = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
@@ -12,7 +13,7 @@ function traerProductos() {
             const instancia = Producto.createFromJsonString(producto);
             instancia.cantidad = producto.cantidad;
             totalGeneral += producto.precio * producto.cantidad;
-            divCarrito.appendChild(instancia.createCartHtmlElement());
+            divCarrito.appendChild(instancia.createCartTableRow());
         });
 
     totalElement.textContent = `Total General: $${totalGeneral}`;

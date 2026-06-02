@@ -252,6 +252,88 @@ class Producto{
         return divProducto;
     }
 
+    createCartTableRow(){
+    const tr = document.createElement("tr");
+
+    const tdImg = document.createElement("td");
+    const imgElement = document.createElement("img");
+    imgElement.src = this.imagen;
+    imgElement.width = 60;
+    imgElement.style.objectFit = "contain";
+    tdImg.append(imgElement);
+
+    const tdNombre = document.createElement("td");
+    tdNombre.textContent = this.nombre;
+
+    const tdPrecio = document.createElement("td");
+    tdPrecio.textContent = `$${this.precio}`;
+
+    const tdCantidad = document.createElement("td");
+    const contenedorBotones = document.createElement("div");
+    contenedorBotones.className = "d-flex justify-content-center align-items-center gap-2";
+
+    const btnDisminuir = document.createElement("button");
+    btnDisminuir.textContent = "-";
+    btnDisminuir.className = "btn btn-outline-secondary btn-sm";
+
+    const btnIncrementar = document.createElement("button");
+    btnIncrementar.textContent = "+";
+    btnIncrementar.className = "btn btn-outline-secondary btn-sm";
+
+    const cantidadSpan = document.createElement("span");
+    cantidadSpan.textContent = this.cantidad;
+    cantidadSpan.style.minWidth = "24px";
+    cantidadSpan.style.display = "inline-block";
+
+    contenedorBotones.append(btnDisminuir, cantidadSpan, btnIncrementar);
+    tdCantidad.append(contenedorBotones);
+
+    const tdSubtotal = document.createElement("td");
+    tdSubtotal.textContent = `$${this.precio * this.cantidad}`;
+
+    const tdEliminar = document.createElement("td");
+    const btnEliminar = document.createElement("button");
+    btnEliminar.className = "btn btn-sm text-danger";
+    btnEliminar.innerHTML = '<i class="bi bi-trash3-fill"></i>';
+    tdEliminar.append(btnEliminar);
+
+    btnEliminar.addEventListener("click", () => {
+        const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
+        localStorage.setItem("arrayCarrito", JSON.stringify(productos.filter(p => p.id !== this.id)));
+        totalGeneral -= this.precio * this.cantidad;
+        totalElement.textContent = `Total General: $${totalGeneral}`;
+        tr.remove();
+    });
+
+    btnIncrementar.addEventListener("click", () => {
+        this.cantidad++;
+        cantidadSpan.textContent = this.cantidad;
+        tdSubtotal.textContent = `$${this.precio * this.cantidad}`;
+        totalGeneral += this.precio;
+        totalElement.textContent = `Total General: $${totalGeneral}`;
+        Producto.actualizarLocal(this.id, this.cantidad);
+    });
+
+    btnDisminuir.addEventListener("click", () => {
+        if (this.cantidad > 1) {
+            this.cantidad--;
+            cantidadSpan.textContent = this.cantidad;
+            tdSubtotal.textContent = `$${this.precio * this.cantidad}`;
+            totalGeneral -= this.precio;
+            totalElement.textContent = `Total General: $${totalGeneral}`;
+            Producto.actualizarLocal(this.id, this.cantidad);
+        } else if (this.cantidad === 1) {
+            totalGeneral -= this.precio;
+            totalElement.textContent = `Total General: $${totalGeneral}`;
+            Producto.actualizarLocal(this.id, 0);
+            tr.remove();
+        }
+    });
+
+    tr.append(tdImg, tdNombre, tdPrecio, tdCantidad, tdSubtotal, tdEliminar);
+    return tr;
+}
+
     static guardar(producto) {
         const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
     
@@ -282,6 +364,7 @@ class Producto{
         }
     }
 }
+
 
 function advertenciaVolverInicioModal(){
     const fondoElement = document.createElement("div");
@@ -316,3 +399,4 @@ function advertenciaVolverInicioModal(){
     fondoElement.append(ventanaElement);
     document.body.append(fondoElement);
 }
+

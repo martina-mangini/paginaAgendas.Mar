@@ -47,18 +47,31 @@
         </div>
     </nav>
     
-    <main class="flex-grow-1 d-flex justify-content-center align-items-center"> <!--hace que el main ocupe el espacio sobrante--->
-        <div class="card-body text-center">
-            <h1 class="card-title pb-5 card-title pb-5 display-1">Carrito</h1>
-                        <div id="contenedor-carrito"></div>
-                        <div id="detalle_compra">
-                            <button id="boton_comprar" type="button">Finalizar compra</button>
-                            <p id="totalGeneral">Total General: $</p>
-                        </div>
-                    </div>
+    <main class="flex-grow-1 container-fluid py-4">
+        <h1 class="text-center display-1 pb-4">Carrito</h1>
+
+        <div class="table-responsive">
+            <table class="table table-borderless align-middle text-center">
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Producto</th>
+                        <th>Precio unitario</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="contenedor-carrito">
+                </tbody>
+            </table>
+        </div>
+
+        <div id="detalle_compra" class="text-center mt-3">
+            <button id="boton_comprar" type="button" class="btn btn-secondary btn-lg">Finalizar compra</button>
+            <p id="totalGeneral">Total General: $</p>
         </div>
     </main>
-
     <footer class="mt-auto">
         <div class="card-footer text-body-secondary text-center py-4" >
             Martina - Ivan - Sabrina
