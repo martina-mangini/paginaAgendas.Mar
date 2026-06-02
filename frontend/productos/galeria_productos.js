@@ -1,100 +1,187 @@
-const cantidadMostrar = 3
+const cantidadMostrar = 3;
+
 let indiceAgendas = 0;
 let indiceUtiles = 0;
 
 let productosAgendas = [];
 let productosUtiles = [];
 
-const divUtiles = document.getElementById("contenedor-utiles");
-const divAgendas = document.getElementById("contenedor-agendas");
-
 async function obtenerBaseDeDatos() {
     const respuesta = await fetch("../json/productos.json");
     const datos = await respuesta.json();
-    const arrayObjProductos = datos.map((producto) => {
-        return Producto.createFromJsonString(producto)
-    })  
-    return arrayObjProductos;
+
+    return datos.map(producto =>
+        Producto.createFromJsonString(producto)
+    );
 }
 
 async function filtrarProductosPorCategoriaYActivo(totalProductos, categoria) {
-
-    const productosFiltrados = totalProductos.filter((producto) => {
-        return (producto.categoria === categoria && producto.activo === true);
-    })
-
-    return productosFiltrados;
+    return totalProductos.filter(producto =>
+        producto.categoria === categoria &&
+        producto.activo === true
+    );
 }
 
 async function cargaInicial() {
+
     const productos = await obtenerBaseDeDatos();
 
-    productosAgendas = await filtrarProductosPorCategoriaYActivo(productos, "agendas");
-    productosUtiles = await filtrarProductosPorCategoriaYActivo(productos, "utiles");
+    productosAgendas = await filtrarProductosPorCategoriaYActivo(
+        productos,
+        "agendas"
+    );
 
-    console.log(productosAgendas)
+    productosUtiles = await filtrarProductosPorCategoriaYActivo(
+        productos,
+        "utiles"
+    );
 
-    mostrarProductos("contenedor-utiles", productosUtiles, cantidadMostrar, indiceUtiles);
-    mostrarProductos("contenedor-agendas", productosAgendas, cantidadMostrar, indiceAgendas);
+    console.log(productosAgendas);
+    console.log(productosUtiles);
+
+    if (document.getElementById("contenedor-agendas")) {
+        mostrarProductos(
+            "contenedor-agendas",
+            productosAgendas,
+            cantidadMostrar,
+            indiceAgendas
+        );
+    }
+
+    if (document.getElementById("contenedor-utiles")) {
+        mostrarProductos(
+            "contenedor-utiles",
+            productosUtiles,
+            cantidadMostrar,
+            indiceUtiles
+        );
+    }
 }
 
 cargaInicial();
 
-async function mostrarProductos(ubicacion, listaProductos, cantidad, inicio){
+function mostrarProductos(ubicacion, listaProductos, cantidad, inicio) {
+
     const divProductos = document.getElementById(ubicacion);
+
+    if (!divProductos) return;
+
     divProductos.replaceChildren();
 
     const fin = inicio + cantidad;
-    for(let i = inicio; i < fin; i++){
-        if (!listaProductos[i]){
+
+    for (let i = inicio; i < fin; i++) {
+
+        if (!listaProductos[i]) {
             break;
         }
+
         const divProducto = listaProductos[i].createHtmlElement();
         divProductos.append(divProducto);
     }
-};
+}
 
-const btnSiguienteAgendas = document.getElementById("btn-siguiente-agendas");
-const btnAnteriorAgendas = document.getElementById("btn-anterior-agendas");
+/* BOTONES AGENDAS */
 
-btnSiguienteAgendas.addEventListener("click", () => {
-    if (indiceAgendas + cantidadMostrar < productosAgendas.length){
-        indiceAgendas += cantidadMostrar;
+const btnSiguienteAgendas =
+    document.getElementById("btn-siguiente-agendas");
 
-        mostrarProductos("contenedor-agendas", productosAgendas, cantidadMostrar, indiceAgendas);
-    }
-});
+const btnAnteriorAgendas =
+    document.getElementById("btn-anterior-agendas");
 
-btnAnteriorAgendas.addEventListener("click", () => {
-    if (indiceAgendas > 0) {
-        indiceAgendas -= cantidadMostrar;
+if (btnSiguienteAgendas) {
 
-        mostrarProductos("contenedor-agendas", productosAgendas, cantidadMostrar, indiceAgendas);
-    }
-});
+    btnSiguienteAgendas.addEventListener("click", () => {
 
-const btnSiguienteUtiles = document.getElementById("btn-siguiente-utiles");
-const btnAnteriorUtiles = document.getElementById("btn-anterior-utiles");
+        if (
+            indiceAgendas + cantidadMostrar <
+            productosAgendas.length
+        ) {
 
-btnSiguienteUtiles.addEventListener("click", () => {
-    if (indiceUtiles + cantidadMostrar < productosUtiles.length){
-        indiceUtiles += cantidadMostrar;
+            indiceAgendas += cantidadMostrar;
 
-        mostrarProductos("contenedor-utiles", productosUtiles, cantidadMostrar, indiceUtiles);
-    }
-});
+            mostrarProductos(
+                "contenedor-agendas",
+                productosAgendas,
+                cantidadMostrar,
+                indiceAgendas
+            );
+        }
+    });
+}
 
-btnAnteriorUtiles.addEventListener("click", () => {
-    if (indiceUtiles> 0) {
-        indiceUtiles -= cantidadMostrar;
+if (btnAnteriorAgendas) {
 
-        mostrarProductos("contenedor-utiles", productosUtiles, cantidadMostrar, indiceUtiles);
-    }
-});
+    btnAnteriorAgendas.addEventListener("click", () => {
 
-const botonInicio = document.querySelector(".btn-inicio");
+        if (indiceAgendas > 0) {
+
+            indiceAgendas -= cantidadMostrar;
+
+            mostrarProductos(
+                "contenedor-agendas",
+                productosAgendas,
+                cantidadMostrar,
+                indiceAgendas
+            );
+        }
+    });
+}
+
+/* BOTONES UTILES */
+
+const btnSiguienteUtiles =
+    document.getElementById("btn-siguiente-utiles");
+
+const btnAnteriorUtiles =
+    document.getElementById("btn-anterior-utiles");
+
+if (btnSiguienteUtiles) {
+
+    btnSiguienteUtiles.addEventListener("click", () => {
+
+        if (
+            indiceUtiles + cantidadMostrar <
+            productosUtiles.length
+        ) {
+
+            indiceUtiles += cantidadMostrar;
+
+            mostrarProductos(
+                "contenedor-utiles",
+                productosUtiles,
+                cantidadMostrar,
+                indiceUtiles
+            );
+        }
+    });
+}
+
+if (btnAnteriorUtiles) {
+
+    btnAnteriorUtiles.addEventListener("click", () => {
+
+        if (indiceUtiles > 0) {
+
+            indiceUtiles -= cantidadMostrar;
+
+            mostrarProductos(
+                "contenedor-utiles",
+                productosUtiles,
+                cantidadMostrar,
+                indiceUtiles
+            );
+        }
+    });
+}
+
+/* BOTON INICIO */
+
+const botonInicio =
+    document.querySelector(".btn-inicio");
 
 if (botonInicio) {
+
     botonInicio.addEventListener("click", () => {
         advertenciaVolverInicioModal();
     });

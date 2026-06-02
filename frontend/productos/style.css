@@ -97,6 +97,22 @@ html[data-bs-theme="dark"] .seccion{
     background-color: #2B1E22;
 }
 
+html[data-bs-theme="light"] .seccion-agenda{
+    background-color: #F2D9DE;
+}
+
+html[data-bs-theme="dark"] .seccion-agenda{
+    background-color: #2B1E22;
+}
+
+html[data-bs-theme="light"] .seccion-utiles{
+    background-color: #F2D9DE;
+}
+
+html[data-bs-theme="dark"] .seccion-utiles{
+    background-color: #2B1E22;
+}
+
 .contenedor-botones-ant-sig{
     display: flex;
     justify-content: center;
@@ -118,12 +134,33 @@ html[data-bs-theme="dark"] #boton-nav-carrito{
     color: white;
 }
 
-h3{
+h3,h1{
     font-family: PlayfairDisplay-VariableFont_wght;
     padding: 8px;
 }
 
+
 @font-face {
     font-family: "PlayfairDisplay-VariableFont_wgh";
     src: url("PlayfairDisplay-VariableFont_wgh.ttf");
+}
+
+.seccion-utiles{
+    height: 80%;
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content:space-between;
+    width: 95%;
+    border-radius: 20px;
+}
+
+.seccion-agenda{
+    height: 80%;
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content:space-between;
+    width: 95%;
+    border-radius: 20px;
 }

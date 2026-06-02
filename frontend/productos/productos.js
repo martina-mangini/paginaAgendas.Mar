@@ -95,9 +95,21 @@ class Producto{
         descripcionElement.className = "card-text small text-muted mb-2 text-truncate d-none d-md-block";
 
         imgElement.src = this.imagen;
-        imgElement.width = 100;
         imgElement.className = "card-img-top p-2";
-        imgElement.style.maxHeight = "160px";
+        if (document.getElementById("contenedor-agendas") &&
+            document.getElementById("contenedor-utiles")) {
+
+            // Página productos (las dos secciones juntas)
+            imgElement.width = 100;
+            imgElement.style.maxHeight = "160px";
+
+        } else {
+
+            // Página agendas.html o utiles.html
+            imgElement.width = 180;
+            imgElement.style.maxHeight = "400px";
+        }
+
         imgElement.style.objectFit = "contain";
 
         const contenedorBotones = document.createElement("div");
