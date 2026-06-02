@@ -1,182 +1,214 @@
 [
     {
-    "id": 1,
-    "nombre": "Agenda 2026 Clásica",
-    "categoria": "agendas",
-    "precio": 85,
-    "activo": true,
-    "descripcion": "Vista diaria, tapa dura y cierre elástico. Ideal para oficina.",
-    "imagen": "https://picsum.photos/id/101/400/300"
+        "id": 1,
+        "nombre": "Agenda Perros-Rock",
+        "categoria": "agendas",
+        "precio": 30000,
+        "activo": true,
+        "descripcion": "Agenda personalizada con mascotas y un estilo sutil de rock.",
+        "imagen": "../json/imagenesProductos/agendaperros.jpeg"
     },
+
     {
-    "id": 2,
-    "nombre": "Agenda Floral Semanal",
-    "categoria": "agendas",
-    "precio": 72,
-    "activo": true,
-    "descripcion": "Diseño botánico con espiral y stickers incluidos.",
-    "imagen": "https://picsum.photos/id/102/400/300"
+        "id": 2,
+        "nombre": "Agenda Abuelas",
+        "categoria": "agendas",
+        "precio": 10500,
+        "activo": false,
+        "descripcion": "Agenda personalizada para regakar un recuerdo a las abuelas.",
+        "imagen": "../json/imagenesProductos/agendaabuela.jpg"
     },
+
     {
-    "id": 3,
-    "nombre": "Agenda Minimalista Pocket",
-    "categoria": "agendas",
-    "precio": 45,
-    "activo": false,
-    "descripcion": "Tamaño A6, perfecta para llevar en el bolso o mochila.",
-    "imagen": "https://picsum.photos/id/103/400/300"
+        "id": 3,
+        "nombre": "Agenda Futbol",
+        "categoria": "agendas",
+        "precio": 12000,
+        "activo": false,
+        "descripcion": "Agenda personalizada con el equipo de futbol que mas te guste.",
+        "imagen": "../json/imagenesProductos/agendafutbol.jpg"
     },
+
     {
-    "id": 4,
-    "nombre": "Agenda Ejecutiva Cuero",
-    "categoria": "agendas",
-    "precio": 99,
-    "activo": true,
-    "descripcion": "Tapa de cuero sintético, hojas de 90g color ahuesado.",
-    "imagen": "https://picsum.photos/id/104/400/300"
+        "id": 4,
+        "nombre": "Agenda Fonoaudiologa",
+        "categoria": "agendas",
+        "precio": 25000,
+        "activo": true,
+        "descripcion": "Agenda para fonoaudiologas , especial para turnos y anotaciones.",
+        "imagen": "../json/imagenesProductos/agendafono.jpg"
     },
+
     {
-    "id": 5,
-    "nombre": "Agenda Astral 2026",
-    "categoria": "agendas",
-    "precio": 88,
-    "activo": true,
-    "descripcion": "Incluye efemérides astrológicas y calendario lunar.",
-    "imagen": "https://picsum.photos/id/106/400/300"
+        "id": 5,
+        "nombre": "Agenda con Inicial",
+        "categoria": "agendas",
+        "precio": 9000,
+        "activo": false,
+        "descripcion": "Agenda personalizada con la inicial de tu nombre, con el estilo que mas te guste.",
+        "imagen": "../json/imagenesProductos/agendainicialnom.jpg"
     },
+
     {
-    "id": 6,
-    "nombre": "Agenda Docente A4",
-    "categoria": "agendas",
-    "precio": 95,
-    "activo": true,
-    "descripcion": "Planificador de clases, asistencia y calificaciones.",
-    "imagen": "https://picsum.photos/id/107/400/300"
+        "id": 6,
+        "nombre": "Agenda Manicuras",
+        "categoria": "agendas",
+        "precio": 24000,
+        "activo": true,
+        "descripcion": "Agenda personalizada para manicuristas. Ideal para anotar turnos.",
+        "imagen": "../json/imagenesProductos/agendanails.jpg"
     },
+
     {
-    "id": 7,
-    "nombre": "Agenda Perpetua Kraft",
-    "categoria": "agendas",
-    "precio": 50,
-    "activo": true,
-    "descripcion": "Sin fechas fijas, empezá a usarla cuando quieras.",
-    "imagen": "https://picsum.photos/id/108/400/300"
+        "id": 7,
+        "nombre": "Agenda Infantil",
+        "categoria": "agendas",
+        "precio": 6500,
+        "activo": true,
+        "descripcion": "Agenda personalizada para los mas chiquitos. Ideal para dibujar y divertirse.",
+        "imagen": "../json/imagenesProductos/agendanenes.jpg"
     },
+
     {
-    "id": 8,
-    "nombre": "Agenda de Viaje",
-    "categoria": "agendas",
-    "precio": 65,
-    "activo": true,
-    "descripcion": "Contiene mapas, checklists y organizador de gastos.",
-    "imagen": "https://picsum.photos/id/109/400/300"
+        "id": 8,
+        "nombre": "Agenda Prestamistas",
+        "categoria": "agendas",
+        "precio": 22500,
+        "activo": false,
+        "descripcion": "Agenda personalizada especial para quienes se encargan de otorgar prestamos.",
+        "imagen": "../json/imagenesProductos/agendaprestamos.jpg"
     },
+
     {
-    "id": 9,
-    "nombre": "Agenda Pastel Soft",
-    "categoria": "agendas",
-    "precio": 58,
-    "activo": true,
-    "descripcion": "Colores suaves y hojas de puntos para bullet journaling.",
-    "imagen": "https://picsum.photos/id/110/400/300"
+        "id": 9,
+        "nombre": "Agenda Personalizada - tematica El Principito",
+        "categoria": "agendas",
+        "precio": 11600,
+        "activo": false,
+        "descripcion": "Agenda personalizada para quienes son fanaticos de la pelicula del principito. Incluye ojoas personalizadas con el personaje, y tematica del mismo, a tu gusto",
+        "imagen": "../json/imagenesProductos/agendaprincipito.jpg"
     },
+
     {
-    "id": 10,
-    "nombre": "Agenda Gamer Limited Edition",
-    "categoria": "agendas",
-    "precio": 79,
-    "activo": true,
-    "descripcion": "Diseño temático con separadores de tus juegos favoritos.",
-    "imagen": "https://picsum.photos/id/111/400/300"
+        "id": 10,
+        "nombre": "Agenda Universitaria",
+        "categoria": "agendas",
+        "precio": 15000,
+        "activo": true,
+        "descripcion": "Agenda personalizada para univesitarios. Especial para anotar fechas importantes.",
+        "imagen": "../json/imagenesProductos/agendauniversitaria.jpg"
     },
+
     {
-    "id": 11,
-    "nombre": "Set de Lápices de Colores x24",
-    "categoria": "utiles",
-    "precio": 35,
-    "activo": true,
-    "descripcion": "Lápices graduados de alta resistencia y colores vibrantes.",
-    "imagen": "https://picsum.photos/id/112/400/300"
+        "id": 11,
+        "nombre": "Agenda Anotador",
+        "categoria": "agendas",
+        "precio": 9580,
+        "activo": false,
+        "descripcion": "Anotador personalizado con iman para pegar en la heladera de tu hogar.",
+        "imagen": "../json/imagenesProductos/anotador.jpg"
     },
+
+
     {
-    "id": 12,
-    "nombre": "Cuaderno Universitario Rayado",
-    "categoria": "utiles",
-    "precio": 28,
-    "activo": true,
-    "descripcion": "80 hojas, espiral doble metálico y margen reforzado.",
-    "imagen": "https://picsum.photos/id/113/400/300"
+        "id": 12,
+        "nombre": "Agenda Transparente",
+        "categoria": "agendas",
+        "precio": 18500,
+        "activo": true,
+        "descripcion": "Agenda personalizada con tapas transparentes y destellos de brillo del tono y estio que mas te guste .",
+        "imagen": "../json/imagenesProductos/agendatransparente.jpg"
     },
+
     {
-    "id": 13,
-    "nombre": "Resaltadores Pastel x6",
-    "categoria": "utiles",
-    "precio": 42,
-    "activo": false,
-    "descripcion": "Punta biselada, no traspasan el papel.",
-    "imagen": "https://picsum.photos/id/114/400/300"
+        "id": 13,
+        "nombre": "Post-it",
+        "categoria": "utiles",
+        "precio": 5600,
+        "activo": true,
+        "descripcion": "Post-it color pastel (rosa,verde y celeste)",
+        "imagen": "../json/imagenesProductos/post.jpeg"
     },
+
     {
-    "id": 14,
-    "nombre": "Bolígrafo de Gel Negro 0.5mm",
-    "categoria": "utiles",
-    "precio": 12,
-    "activo": true,
-    "descripcion": "Escritura ultra suave y secado rápido.",
-    "imagen": "https://picsum.photos/id/115/400/300"
+        "id": 14,
+        "nombre": "Regla",
+        "categoria": "utiles",
+        "precio": 2000,
+        "activo": true,
+        "descripcion": "Reglas transparentes de 15cm.",
+        "imagen": "../json/imagenesProductos/reglas.jpg"
     },
+
+
     {
-    "id": 15,
-    "nombre": "Regla Metálica 30cm",
-    "categoria": "utiles",
-    "precio": 15,
-    "activo": true,
-    "descripcion": "Acero inoxidable con grabado láser duradero.",
-    "imagen": "https://picsum.photos/id/116/400/300"
+        "id": 15,
+        "nombre": "Clips",
+        "categoria": "utiles",
+        "precio": 10500,
+        "activo": false,
+        "descripcion": "Set de clips de metal violeta para hojas.",
+        "imagen": "../json/imagenesProductos/clips.jpeg"
     },
+
     {
-    "id": 16,
-    "nombre": "Cartuchera de Dos Pisos",
-    "categoria": "utiles",
-    "precio": 60,
-    "activo": true,
-    "descripcion": "Gran capacidad con elásticos organizadores internos.",
-    "imagen": "https://picsum.photos/id/117/400/300"
+        "id": 16,
+        "nombre": "Sacapunta",
+        "categoria": "utiles",
+        "precio": 900,
+        "activo": false,
+        "descripcion": "Sacapuntas estilo tachito, de plastico,color violeta",
+        "imagen": "../json/imagenesProductos/sacapunta.jpeg"
     },
+
     {
-    "id": 17,
-    "nombre": "Corrector en Cinta",
-    "categoria": "utiles",
-    "precio": 22,
-    "activo": false,
-    "descripcion": "Aplicación seca instantánea, permite escribir encima rápido.",
-    "imagen": "https://picsum.photos/id/118/400/300"
+        "id": 17,
+        "nombre": "Mochila",
+        "categoria": "utiles",
+        "precio": 35000,
+        "activo": false,
+        "descripcion": "Mochila violeta con colgantes.",
+        "imagen": "../json/imagenesProductos/mochila.jpeg"
+
     },
+
     {
-    "id": 18,
-    "nombre": "Goma de Borrar de Precisión",
-    "categoria": "utiles",
-    "precio": 10,
-    "activo": true,
-    "descripcion": "No deja residuos y es libre de PVC.",
-    "imagen": "https://picsum.photos/id/119/400/300"
+        "id": 18,
+        "nombre": "Cartuchera",
+        "categoria": "utiles",
+        "precio": 15000,
+        "activo": true,
+        "descripcion": "Cartuchera rosa, de una tres divisiones. Tala impermeable.",
+        "imagen": "../json/imagenesProductos/cartuchera.jpeg"
     },
+
     {
-    "id": 19,
-    "nombre": "Set de Geometría Completo",
-    "categoria": "utiles",
-    "precio": 33,
-    "activo": true,
-    "descripcion": "Incluye escuadra, transportador y compás metálico.",
-    "imagen": "https://picsum.photos/id/120/400/300"
+        "id": 19,
+        "nombre": "Calculadora",
+        "categoria": "utiles",
+        "precio": 3500,
+        "activo": false,
+        "descripcion": "Mini calculadora violeta",
+        "imagen": "../json/imagenesProductos/calculadora.jpeg"
     },
+
     {
-    "id": 20,
-    "nombre": "Abrochadora de Mesa",
-    "categoria": "utiles",
-    "precio": 48,
-    "activo": true,
-    "descripcion": "Cuerpo metálico, capacidad para 20 hojas.",
-    "imagen": "https://picsum.photos/id/121/400/300"
+        "id": 20,
+        "nombre": "Abrochadora",
+        "categoria": "utiles",
+        "precio": 12000,
+        "activo": true,
+        "descripcion": "Abrochadoras colores pastel",
+        "imagen": "../json/imagenesProductos/abrochadora.jpeg"
+    },
+
+    {
+        "id": 21,
+        "nombre": "Combo Escolar",
+        "categoria": "utiles",
+        "precio": 56000,
+        "activo": true,
+        "descripcion": "Combo con todos los utiles incluidos",
+        "imagen": "../json/imagenesProductos/combo1.jpeg"
     }
 ]
