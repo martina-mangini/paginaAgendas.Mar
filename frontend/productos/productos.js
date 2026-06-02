@@ -86,7 +86,19 @@ class Producto{
         divProducto.className = "card-body d-flex flex-column text-center p-2";
 
         nombreElement.textContent = this.nombre;
-        nombreElement.className = "card-title text-truncate m-0";
+        if (document.getElementById("contenedor-agendas") &&
+            document.getElementById("contenedor-utiles")) {
+
+            // pagina productos (dos secciones)
+            nombreElement.className = "card-title text-truncate m-0";
+            nombreElement.style.fontSize = "1rem";
+
+        } else {
+
+            // pagina agendas.html o utiles.html
+            nombreElement.className = "card-title m-0";
+            nombreElement.style.fontSize = "1.5rem";
+        }
 
         precioElement.textContent = "$" + this.precio;
         precioElement.className = "fw-bold mb-1 mt-1";
