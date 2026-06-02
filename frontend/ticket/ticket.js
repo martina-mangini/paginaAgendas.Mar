@@ -21,8 +21,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
     divTicket.innerHTML = `
         <h2>FACTURA B</h2>
+        <hr>
         <p>Cliente: ${nombreUsuario}</p>
-        <p>Fecha: ${fecha.toLocaleDateString()}</p>
+        <p>Fecha: ${fecha.toLocaleString()}</p>
         ${carrito.map(p => `<p>${p.nombre} x${p.cantidad} - $${p.precio * p.cantidad}</p>`).join("")}
         <hr>
         <h3>TOTAL: $${totalCompra}.00</h3>
@@ -35,7 +36,7 @@ btnImprimirPdf.addEventListener("click", () => {
     const nombreUsuario = localStorage.getItem("usuario");
     const totalCompra = localStorage.getItem("totalCompra");
     const carrito = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
-    const fechaActual = new Date().toLocaleDateString('es-AR');
+    const fechaActual = new Date().toLocaleString('es-AR');
     const pdfCompra = new jsPDF({
         
     });
@@ -56,7 +57,7 @@ btnImprimirPdf.addEventListener("click", () => {
 
     pdfCompra.setFontSize(14);
     pdfCompra.text(`Cliente: ${nombreUsuario}`, 10, y);
-    pdfCompra.text(`Fecha: ${fechaActual}`, 140, y);
+    pdfCompra.text(`Fecha: ${fechaActual}`, 120, y);
     y += 6;
 
     pdfCompra.line(10, y, 200, y);

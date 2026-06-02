@@ -27,3 +27,44 @@ html[data-bs-theme="light"] #btn-inicio{
 html[data-bs-theme="dark"] #btn-inicio{
     color: #dee2e6;
 }
+
+#ticket-visual {
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    margin: 20px auto; 
+    width: 600px;
+}
+
+.container_botones {
+    padding: 20px; 
+    display: flex; 
+    justify-content: space-around;
+}
+
+.msg_info {
+    text-align: center; 
+    font-style: oblique
+}
+
+.titulo {
+    text-align: center; 
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#btn_reiniciar,
+#btn_pdf {
+    background-color: rgb(230, 219, 240);
+    border: none;
+    border-radius: 50px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    transition: background-color 0.2s;
+}
+
+#btn_reiniciar:hover,
+#btn_pdf:hover {
+    background-color: rgb(210, 195, 225);
+}
