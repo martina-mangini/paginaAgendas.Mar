@@ -159,6 +159,7 @@ class Producto{
         const cantidadElement = document.createElement("p");
         const subtotalElement = document.createElement("p");
         const btnEliminar = document.createElement("button");
+        btnEliminar.className = "btn-eliminar";
         const btnIncrementar = document.createElement("button");
         const btnDisminuir = document.createElement("button");
         const contenedorBotones = document.createElement("div");
@@ -170,7 +171,7 @@ class Producto{
         imgElement.width = 100;
         cantidadElement.textContent = `Cantidad: ${this.cantidad}` ;
         subtotalElement.textContent = `Subtotal: ${this.precio * this.cantidad}` ;
-        btnEliminar.textContent = "Eliminar";
+        btnEliminar.innerHTML = '<i class="bi bi-trash3-fill"></i>';
 
         btnEliminar.addEventListener("click", () => {
             const productos = JSON.parse(localStorage.getItem("arrayCarrito")) || [];
