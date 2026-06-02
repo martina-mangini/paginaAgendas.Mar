@@ -1,7 +1,7 @@
 const divCarrito = document.getElementById("contenedor-carrito");
 const divDetalleCompra = document.getElementById("detalle_compra");
-const totalElement = document.createElement("p");
-const btnComprar = document.getElementById("btn_comprar");
+const totalElement = document.getElementById("totalGeneral");
+const btnComprar = document.getElementById("boton_comprar");
 let totalGeneral = 0;
 
 function traerProductos() {
