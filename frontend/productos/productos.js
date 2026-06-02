@@ -82,8 +82,6 @@ class Producto{
         const btnDisminuir = document.createElement("button");
         const cantidadInput = document.createElement("input");
         const btnAgregar = document.createElement("button");
-        const idElement = document.createElement("p");
-        idElement.textContent = this.id;
 
         divProducto.className = "card-body d-flex flex-column text-center p-2";
 
@@ -154,7 +152,7 @@ class Producto{
             }).showToast();
         })
 
-        divProducto.append(idElement, imgElement, nombreElement, precioElement, descripcionElement, contenedorBotones, btnAgregar);
+        divProducto.append(imgElement, nombreElement, precioElement, descripcionElement, contenedorBotones, btnAgregar);
 
         return divProducto;
     }
