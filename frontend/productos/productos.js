@@ -97,7 +97,7 @@ class Producto{
         imgElement.src = this.imagen;
         imgElement.width = 100;
         imgElement.className = "card-img-top p-2";
-        imgElement.style.maxHeight = "100px";
+        imgElement.style.maxHeight = "160px";
         imgElement.style.objectFit = "contain";
 
         const contenedorBotones = document.createElement("div");
