@@ -142,6 +142,16 @@ class Producto{
         btnAgregar.addEventListener("click", () => {
             Producto.guardar(this);
             cantidadInput.value = 0;
+
+            Toastify({
+                text: `✔ ${this.nombre} agregado al carrito`,
+                duration: 2000,
+                gravity: "top",
+                position: "center",
+                style: {
+                background: "rgb(184, 141, 224)",
+                }
+            }).showToast();
         })
 
         divProducto.append(idElement, imgElement, nombreElement, precioElement, descripcionElement, contenedorBotones, btnAgregar);
