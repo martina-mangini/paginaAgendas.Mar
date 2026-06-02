@@ -82,8 +82,6 @@ class Producto{
         const btnDisminuir = document.createElement("button");
         const cantidadInput = document.createElement("input");
         const btnAgregar = document.createElement("button");
-        const idElement = document.createElement("p");
-        idElement.textContent = this.id;
 
         divProducto.className = "card-body d-flex flex-column text-center p-2";
 
@@ -154,7 +152,7 @@ class Producto{
             }).showToast();
         })
 
-        divProducto.append(idElement, imgElement, nombreElement, precioElement, descripcionElement, contenedorBotones, btnAgregar);
+        divProducto.append(imgElement, nombreElement, precioElement, descripcionElement, contenedorBotones, btnAgregar);
 
         return divProducto;
     }
@@ -164,7 +162,6 @@ class Producto{
 
         const nombreElement = document.createElement("p");
         const precioElement = document.createElement("p");
-        const descripcionElement = document.createElement("p");
         const imgElement = document.createElement("img");
         const cantidadElement = document.createElement("p");
         const subtotalElement = document.createElement("p");
@@ -175,12 +172,11 @@ class Producto{
         const contenedorBotones = document.createElement("div");
 
         nombreElement.textContent = this.nombre;
-        precioElement.textContent = "$" + this.precio;
-        descripcionElement.textContent = this.descripcion;
+        precioElement.textContent = "Precio Unitario: $" + this.precio;
         imgElement.src = this.imagen;
         imgElement.width = 100;
         cantidadElement.textContent = `Cantidad: ${this.cantidad}` ;
-        subtotalElement.textContent = `Subtotal: ${this.precio * this.cantidad}` ;
+        subtotalElement.textContent = `Subtotal: $${this.precio * this.cantidad}` ;
         btnEliminar.innerHTML = '<i class="bi bi-trash3-fill"></i>';
 
         btnEliminar.addEventListener("click", () => {
@@ -227,7 +223,7 @@ class Producto{
 
         contenedorBotones.append(btnDisminuir, btnEliminar, btnIncrementar);
 
-        divProducto.append(imgElement, nombreElement, precioElement, descripcionElement,cantidadElement,subtotalElement, contenedorBotones);
+        divProducto.append(imgElement, nombreElement, precioElement,cantidadElement,subtotalElement, contenedorBotones);
 
         return divProducto;
     }
