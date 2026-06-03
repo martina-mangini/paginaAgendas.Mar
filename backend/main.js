@@ -91,7 +91,9 @@ app.post("/productos", async (req, res) => {
         imagen: imagen,
     });
 
-    res.send(productoCreado);
+    if (productoCreado) {
+        res.status(200).json({ Result: "Producto cargado en la BD correctamente" });
+    }
 });
 
 app.put("/productos/:id", async (req, res) => {
@@ -104,7 +106,11 @@ app.put("/productos/:id", async (req, res) => {
         {where: {id} }
     );
 
-    res.send(modificado);
+    if (modificado[0] > 0) {
+        res.status(200).json({ Result: "Modificacion exitosa" });
+    } else {
+        res.status(404).json({ Error: "El producto no fue modificado. ID invalido." });
+    }
 });
 
 app.delete("/productos/:id", async (req, res) => {
@@ -112,7 +118,25 @@ app.delete("/productos/:id", async (req, res) => {
 
     const eliminado = await ProductoModel.destroy({where: {id} });
 
-    res.send(eliminado)
+    if (eliminado) {
+        res.status(200).json({ Result: "Producto eliminado correctamente" });
+    } else {
+        res.status(404).json({ Error: "No se pudo eliminar. Producto no valido" });
+    }
+});
+
+app.delete("/productos/:id/estado", async (req, res) => {
+
+    const {activo} = req.body;
+    const {id} = req.params;
+
+    const modificado = await ProductoModel.update( {activo}, {where: {id} } );
+
+    if (modificado) {
+        res.status(200).json({ Result: "Cambio de estado realizado correctamente" });
+    } else {
+        res.status(400).json({ Error: "No se pudo modificar estado. Ingreso no valido" });
+    }
 });
 
 app.listen(3000, () => {
