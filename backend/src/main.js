@@ -2,6 +2,8 @@
 const express = require("express");
 //const { Sequelize, DataTypes } = require("sequelize");
 const productoRouter = require("./routes/productos.routes.js")
+const ventaRouter = require("./routes/venta.routes.js");
+
 // 2.Inicializacion
 const app = express();
 
@@ -28,6 +30,7 @@ app.use(express.json());
 
 //Rutas
 app.use("/productos", productoRouter);
+app.use("/ventas", ventaRouter);
 
 
 // MODELO - ENTIDAD
