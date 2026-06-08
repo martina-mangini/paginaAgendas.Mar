@@ -127,6 +127,8 @@ class Producto{
         const contenedorBotones = document.createElement("div");
         contenedorBotones.className = "input-group input-group-sm mb-2 mt-auto";
 
+        contenedorBotones.style.display = "none";
+
         btnIncrementar.textContent = "+";
         btnIncrementar.className = "btn btn-outline-secondary";
 
@@ -159,22 +161,45 @@ class Producto{
                 this.cantidad--; 
                 cantidadInput.value = this.cantidad; 
             }
+
+            if (this.cantidad === 0) {
+                contenedorBotones.style.display = "none";
+                btnAgregar.innerHTML = '<i class="bi bi-cart-plus"></i> Agregar';
+            }
         })
 
         btnAgregar.addEventListener("click", () => {
-            Producto.guardar(this);
-            cantidadInput.value = 0;
+            // Primera vez: mostrar selector de cantidad
+            if (contenedorBotones.style.display === "none") {
+                contenedorBotones.style.display = "flex";
+                this.cantidad = 1;
+                cantidadInput.value = 1;
+                btnAgregar.innerHTML = '<i class="bi bi-cart-plus"></i> Confirmar';
+                return;
+            }
 
-            Toastify({
-                text: `✔ ${this.nombre} agregado al carrito`,
-                duration: 2000,
-                gravity: "top",
-                position: "center",
-                style: {
-                background: "rgb(184, 141, 224)",
-                }
-            }).showToast();
-        })
+            // Segunda vez: agregar al carrito
+            if (this.cantidad > 0) {
+
+                Producto.guardar(this);
+
+                Toastify({
+                    text: `✔ ${this.nombre} agregado al carrito`,
+                    duration: 2000,
+                    gravity: "top",
+                    position: "center",
+                    style: {
+                        background: "rgb(184, 141, 224)",
+                    }
+                }).showToast();
+
+                // Reiniciar
+                this.cantidad = 0;
+                cantidadInput.value = 0;
+                contenedorBotones.style.display = "none";
+                btnAgregar.innerHTML = '<i class="bi bi-cart-plus"></i> Agregar';
+            }
+        });
 
         divProducto.append(imgElement, nombreElement, precioElement, descripcionElement, contenedorBotones, btnAgregar);
 
