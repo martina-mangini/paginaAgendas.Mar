@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado productos</title>
+</head>
+<body>
+    <h1>LISTADO DE PRODUCTOS</h1>
+    <button id="btn-crear">Crear</button>
+    <!-- hay que añadir paginacion -->
+    <div id="contenedor-productos"></div>
+        <% productos.forEach((producto) => { %>
+            <!-- inyectamos la plantilla de la card -->
+            <%- include("producto-card.ejs", { producto: producto }) %>
+        <% }) %>
+    </div>
+
+    <script src="/js/botones.js"></script>
+</body>
+</html>

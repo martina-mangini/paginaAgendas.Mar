@@ -1,9 +1,10 @@
 // 1. Import / require
 const express = require("express");
-//const { Sequelize, DataTypes } = require("sequelize");
+
+//importacion routers
 const productoRouter = require("./routes/productos.routes.js")
 const ventaRouter = require("./routes/venta.routes.js");
-
+const adminRouter = require("./routes/admin.routes.js")
 // 2.Inicializacion
 const app = express();
 
@@ -24,6 +25,12 @@ const app = express();
 //         console.error("No se pudo conectar a la base de datos", error);
 //     }
 // })();
+//seteo motor de vistas
+app.set("view engine", "ejs"); 
+//indico de donde sacar las vistas
+app.set("views", "./views");
+//disponibilizo la carpeta public
+app.use(express.static("./public"));
 
 //Config
 app.use(express.json());
@@ -31,6 +38,7 @@ app.use(express.json());
 //Rutas
 app.use("/productos", productoRouter);
 app.use("/ventas", ventaRouter);
+app.use("/panel-admin", adminRouter);
 
 
 // MODELO - ENTIDAD

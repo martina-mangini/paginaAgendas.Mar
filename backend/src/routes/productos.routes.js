@@ -20,11 +20,11 @@ productoRouter.post("/", crearProducto);
 
 productoRouter.put("/:id", modificarProducto);
 
-productoRouter.patch("/:id/desactivar", desactivarProducto);
+productoRouter.delete("/:id/desactivar", desactivarProducto);
 
 productoRouter.patch("/:id/reactivar", reactivarProducto);
 
-productoRouter.delete("/:id", eliminarProducto);
+//productoRouter.delete("/:id", eliminarProducto);
 
 //exporto el router para usarlo desde el main
 module.exports = productoRouter;

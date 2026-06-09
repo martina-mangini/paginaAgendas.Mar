@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificar producto</title>
+</head>
+<body>
+    <main class="contenedor-formulario">
+        <h1>Modificar producto existente</h1>
+
+        <!-- le pongo el id de producto a cada formulario particular para poder hacer el fetch de modificar en la logica de botones -->
+        <form id="form-modificar-producto" data-id="<%= producto.id %>">
+            
+            <div class="campo">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" value="<%= producto.nombre %>" required>
+            </div>
+
+            <!-- <div class="campo">
+                <label for="imagen">Imagen:</label>
+                <input type="file" id="imagen" name="imagen" required>
+            </div> -->
+
+            <!-- dejo a la imagen como texto provisoriamente -->
+            <div class="campo">
+                <label for="imagen">Imagen:</label>
+                <input type="text" id="imagen" name="imagen" value="<%= producto.imagen %>" required> 
+            </div>
+
+            <div class="campo">
+                <label for="categoria">Categoría:</label>
+                <select id="categoria" name="categoria" disabled>
+                    <!-- defino el selected segun el dato original del producto -->
+                    <option value="utiles" <%= producto.categoria === 'utiles' ? 'selected' : '' %>>Útiles</option>
+                    <option value="agendas" <%= producto.categoria === 'agendas' ? 'selected' : '' %>>Agendas</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="precio">Precio: $</label>
+                <input type="number" id="precio" name="precio" value="<%= producto.precio%>" required>
+            </div>
+
+            <div class="campo">
+                <label for="descripcion">Descripción:</label>
+                <input type="text" id="descripcion" name="descripcion" value="<%= producto.descripcion %>" disabled>
+            </div>
+
+            <button type="button" id="btn-enviar-modificacion">Modificar</button>
+        </form>
+    </main>
+
+    <script src="/js/botones.js"></script>
+</body>
+</html>

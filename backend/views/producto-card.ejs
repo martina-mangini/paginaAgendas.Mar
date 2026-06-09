@@ -1,0 +1,17 @@
+<div class="card-producto">
+    <p>Nombre: <%=producto.nombre%> </p>
+    <p>ID: <%=producto.id%> </p>
+    <p>Estado: <%= producto.activo ? 'Activo' : 'Inactivo' %> </p>
+    <img src="<%= `/imagenes/${producto.imagen}` %>"/>
+    <p>Categoria: <%=producto.categoria%> </p>
+    <p>Precio: <%=producto.precio%> </p>
+    <p>Descripcion: <%=producto.descripcion%> </p>
+    
+    <!-- les pongo como data-id el id del prod para saber desde cual producto viene el evento -->
+    <button class="btn-modificar" data-id="<%= producto.id %>">Modificar</button>
+    <% if (producto.activo !== false) { %>
+        <button class="btn-eliminar" data-id="<%= producto.id %>">Eliminar</button>
+    <% } else { %>
+        <button class="btn-reactivar" data-id="<%= producto.id %>">Reactivar</button>
+    <% } %>
+</div>

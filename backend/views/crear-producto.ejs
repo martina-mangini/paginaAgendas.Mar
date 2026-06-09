@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear producto</title>
+</head>
+<body>
+    <main class="contenedor-formulario">
+        <h1>Crear nuevo producto</h1>
+
+        <form id="form-crear-producto">
+            
+            <div class="campo">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <!-- <div class="campo">
+                <label for="imagen">Imagen:</label>
+                <input type="file" id="imagen" name="imagen" required>
+            </div> -->
+
+            <!-- dejo a la imagen como texto provisoriamente -->
+            <div class="campo">
+                <label for="imagen">Imagen:</label>
+                <input type="text" id="imagen" name="imagen" required>
+            </div>
+
+            <div class="campo">
+                <label for="categoria">Categoría:</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="utiles">Útiles</option>
+                    <option value="agendas">Agendas</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="precio">Precio: $</label>
+                <input type="number" id="precio" name="precio" required>
+            </div>
+
+            <div class="campo">
+                <label for="descripcion">Descripción:</label>
+                <input type="text" id="descripcion" name="descripcion" placeholder="Breve descripción del producto..." required>
+            </div>
+
+            <button type="button" id="btn-enviar-creacion">Crear</button>
+        </form>
+    </main>
+
+    <script src="/js/botones.js"></script>
+</body>
+</html>

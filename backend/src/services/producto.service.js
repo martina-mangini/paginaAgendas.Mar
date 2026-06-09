@@ -18,10 +18,10 @@ const modificarProductoDB = async (id, producto) => {
     return prodModificado;
 };
 
-const eliminarProductoDB = async (id) => {
-    const prodEliminado = await Producto.destroy({where: {id}});
-    return prodEliminado;
-};
+// const eliminarProductoDB = async (id) => {
+//     const prodEliminado = await Producto.destroy({where: {id}});
+//     return prodEliminado;
+// };
 
 // exporto las funciones para usarlas en el controller
 module.exports = {
@@ -29,5 +29,5 @@ module.exports = {
     buscarProductosPorIdDB,
     crearProductoDB,
     modificarProductoDB,
-    eliminarProductoDB
+    //eliminarProductoDB
 };

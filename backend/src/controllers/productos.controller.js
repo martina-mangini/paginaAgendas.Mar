@@ -51,12 +51,12 @@ const reactivarProducto = async (req, res) => {
     res.send(productoActivo);
 };
 
-const eliminarProducto = async (req,res) => {
-    const {id} = req.params;
+// const eliminarProducto = async (req,res) => {
+//     const {id} = req.params;
 
-    const productoEliminado = await eliminarProductoDB(id);
-    res.send(productoEliminado);
-};
+//     const productoEliminado = await eliminarProductoDB(id);
+//     res.send(productoEliminado);
+// };
 
 // exporto las funciones para usarlas en el router
 module.exports = {
@@ -66,5 +66,5 @@ module.exports = {
     modificarProducto,
     desactivarProducto,
     reactivarProducto,
-    eliminarProducto
+    //eliminarProducto
 };
