@@ -28,6 +28,22 @@ html[data-bs-theme="dark"] #btn-inicio{
     color: #dee2e6;
 }
 
+html[data-bs-theme="light"] #btn_reiniciar{
+    color: white;
+}
+
+html[data-bs-theme="dark"] #btn_reiniciar{
+    color: black;
+}
+
+html[data-bs-theme="light"] #btn_pdf{
+    color: white;
+}
+
+html[data-bs-theme="dark"] #btn_pdf{
+    color: black;
+}
+
 #ticket-visual {
     display: flex; 
     flex-direction: column; 
