@@ -4,6 +4,8 @@ const botonesModificar = document.querySelectorAll(".btn-modificar");
 const botonesEliminar = document.querySelectorAll(".btn-eliminar");
 const botonesReactivar = document.querySelectorAll(".btn-reactivar");
 const btnEnviarModificacion = document.getElementById("btn-enviar-modificacion");
+const btnVolver = document.getElementById("btn-volver");
+
 
 if (btnCrear){
     btnCrear.addEventListener("click", () => {
@@ -140,3 +142,9 @@ function abrirModalConfirmacion(id, mensaje, metodo, url) {
     fondoElement.append(ventanaElement);
     document.body.append(fondoElement);
 }
+
+if (btnVolver){
+    btnVolver.addEventListener("click", () => {
+        window.location.href = "/panel-admin/productos";
+    });
+};
