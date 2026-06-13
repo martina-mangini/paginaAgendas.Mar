@@ -17,32 +17,16 @@ if (btnCrear){
 if (btnEnviarCreacion){
     btnEnviarCreacion.addEventListener("click", async (evento) => {
         evento.preventDefault();
-        const formularioElment = document.getElementById("form-crear-producto");
+        const formularioElement = document.getElementById("form-crear-producto");
 
-        //prueba para ver como llega el form mandandolo como json
-        const datos = {
-            nombre: document.getElementById("nombre").value,
-            imagen: document.getElementById("imagen").value, 
-            categoria: document.getElementById("categoria").value,
-            precio: document.getElementById("precio").value,
-            descripcion: document.getElementById("descripcion").value
-        };
-        console.log(datos);
+        //tomo todos los name del form
+        const formData = new FormData(formularioElement);
+
+        //fetch para crear el producto
         const respuesta = await fetch("/productos", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(datos)
+            body: formData
         });
-
-        //PARA CUANDO USEMOS MULTER Y SE PUEDA PARSEAR multipart/form-data(?)
-        //tomo todos los name del form
-        //const formData = new FormData(formularioElment);
-        //fetch para crear el producto
-        //const respuesta = await fetch("/productos", {
-        //    method: "POST",
-        //    body: formData
-        //});
-
         //algun toastify de accion ejecutada con éxito) con algun timeout antes de recargar(?)
         window.location.href = "/panel-admin/productos";
         });
@@ -61,22 +45,15 @@ if (botonesModificar){
 if (btnEnviarModificacion){
     btnEnviarModificacion.addEventListener("click", async (evento) => {
         evento.preventDefault();
-        const formularioElment = document.getElementById("form-modificar-producto");
-        const id = formularioElment.getAttribute("data-id");
+        const formularioElement = document.getElementById("form-modificar-producto");
+        const id = formularioElement.getAttribute("data-id");
 
-        //prueba para ver como llega el form mandandolo como json
-        const datosModificados = {
-            nombre: document.getElementById("nombre").value,
-            imagen: document.getElementById("imagen").value, 
-            precio: document.getElementById("precio").value,
-        };
-        console.log(datosModificados);
+        const formData = new FormData(formularioElement);
+
         const respuesta = await fetch(`/productos/${id}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(datosModificados)
+            body: formData
         });
-
         //algun toastify de accion ejecutada con éxito) con algun timeout antes de recargar(?)
         window.location.href = "/panel-admin/productos";
     })

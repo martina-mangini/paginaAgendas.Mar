@@ -21,7 +21,10 @@ const buscarProductosPorId = async (req,res) => {
 };
 
 const crearProducto = async (req,res) => {
-    const {nombre, categoria, precio, descripcion, imagen} = req.body;
+    const {nombre, categoria, precio, descripcion} = req.body;
+    // multer guarda el nombre del archivo en req.file.filename
+    const imagen = req.file.filename;
+
     const producto = {nombre, categoria, precio, descripcion, imagen};
 
     const productoCreado = await crearProductoDB(producto);
@@ -29,9 +32,13 @@ const crearProducto = async (req,res) => {
 };
 
 const modificarProducto = async (req,res) => {
-    const {nombre, precio, imagen} = req.body;
+    const {nombre, precio} = req.body;
     const {id} = req.params;
-    const producto = {nombre, precio, imagen}
+    const producto = {nombre, precio};
+
+    if (req.file){  // si es que el multer atrapó una nueva imagen, la guarda
+        producto.imagen = req.file.filename;
+    }
 
     const productoModificado = await modificarProductoDB(id, producto)
     res.send(productoModificado);

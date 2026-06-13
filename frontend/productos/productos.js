@@ -106,7 +106,7 @@ class Producto{
         descripcionElement.textContent = this.descripcion;
         descripcionElement.className = "card-text small text-muted mb-2 text-truncate d-none d-md-block";
 
-        imgElement.src = this.imagen;
+        imgElement.src = `http://localhost:3000/imagenes/${this.imagen}`;
         imgElement.className = "card-img-top p-2";
         if (document.getElementById("contenedor-agendas") &&
             document.getElementById("contenedor-utiles")) {
@@ -222,7 +222,7 @@ class Producto{
 
         nombreElement.textContent = this.nombre;
         precioElement.textContent = "Precio Unitario: $" + this.precio;
-        imgElement.src = this.imagen;
+        imgElement.src = `http://localhost:3000/imagenes/${this.imagen}`;
         imgElement.width = 100;
         cantidadElement.textContent = `Cantidad: ${this.cantidad}` ;
         subtotalElement.textContent = `Subtotal: $${this.precio * this.cantidad}` ;
@@ -282,7 +282,7 @@ class Producto{
 
     const tdImg = document.createElement("td");
     const imgElement = document.createElement("img");
-    imgElement.src = this.imagen;
+    imgElement.src = `http://localhost:3000/imagenes/${this.imagen}`;
     imgElement.width = 60;
     imgElement.style.objectFit = "contain";
     tdImg.append(imgElement);

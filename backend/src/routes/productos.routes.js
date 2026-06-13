@@ -9,6 +9,9 @@ const {
     eliminarProducto
 } = require("../controllers/productos.controller");
 
+//importo el multer
+const multerMW = require("../multer");
+
 //defino router
 const productoRouter = require("express").Router();
 
@@ -16,9 +19,9 @@ productoRouter.get("/", buscarProductos);
 
 productoRouter.get("/:id", buscarProductosPorId);
 
-productoRouter.post("/", crearProducto);
+productoRouter.post("/", multerMW.single("imagen"), crearProducto);
 
-productoRouter.put("/:id", modificarProducto);
+productoRouter.put("/:id", multerMW.single("imagen"), modificarProducto);
 
 productoRouter.delete("/:id/desactivar", desactivarProducto);
 

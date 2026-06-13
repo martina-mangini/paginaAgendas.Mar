@@ -1,10 +1,13 @@
 // 1. Import / require
 const express = require("express");
+const cors = require("cors");
+
 
 //importacion routers
 const productoRouter = require("./routes/productos.routes.js")
 const ventaRouter = require("./routes/venta.routes.js");
 const adminRouter = require("./routes/admin.routes.js")
+
 // 2.Inicializacion
 const app = express();
 
@@ -35,46 +38,13 @@ app.use(express.static("./public"));
 //Config
 app.use(express.json());
 
+//CORS -> el origin debería ser variable de entorno?
+app.use(cors({ origin: "http://127.0.0.1:5500" }));
+
 //Rutas
 app.use("/productos", productoRouter);
 app.use("/ventas", ventaRouter);
 app.use("/panel-admin", adminRouter);
-
-
-// MODELO - ENTIDAD
-// Producto -> { id, nombre, categoria, precio, activo, descripcion, imagen }
-// id -> autoIncrement: true, unique: true, allowNull: false, primaryKey: true (PARA LAS VENTAS O PEDIDOS)
-
-// const ProductoModel = conexion.define("Producto", {
-//     id: {
-//         type: DataTypes.INTEGER,
-//         unique: true, 
-//         primaryKey: true,
-//     },
-//     nombre: {
-//         type: DataTypes.STRING,
-//     },
-//     categoria: {
-//         type: DataTypes.STRING,
-//     },
-//     precio: {
-//         type: DataTypes.INTEGER,
-//     },
-//     activo: {
-//         type: DataTypes.BOOLEAN,
-//     },
-//     descripcion: {
-//         type: DataTypes.STRING,
-//     },
-//     imagen: {
-//         type: DataTypes.STRING,
-//     }
-// });
-
-// //SINCRONIZAR MODELO CON BD
-// (async () => {
-//     await ProductoModel.sync();
-// })();
 
 // app.get("/productos", async (req, res) => {
 //     const productos = await ProductoModel.findAll();

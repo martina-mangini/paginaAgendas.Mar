@@ -1,3 +1,4 @@
+const API_URL = "http://localhost:3000" // tambien iria como varaible de entorno? y el puerto?
 const cantidadMostrar = 3;
 
 let indiceAgendas = 0;
@@ -7,7 +8,9 @@ let productosAgendas = [];
 let productosUtiles = [];
 
 async function obtenerBaseDeDatos() {
-    const respuesta = await fetch("../json/productos.json");
+    const respuesta = await fetch("http://localhost:3000/productos", {
+        method: "GET",
+    });
     const datos = await respuesta.json();
 
     return datos.map(producto =>
@@ -16,9 +19,12 @@ async function obtenerBaseDeDatos() {
 }
 
 async function filtrarProductosPorCategoriaYActivo(totalProductos, categoria) {
-    return totalProductos.filter(producto =>
-        producto.categoria === categoria &&
-        producto.activo === true
+    if (totalProductos.length === 0) {
+        return [];
+    }
+
+    return totalProductos.filter(producto => 
+        producto.categoria === categoria && producto.activo === true
     );
 }
 
@@ -36,8 +42,8 @@ async function cargaInicial() {
         "utiles"
     );
 
-    console.log(productosAgendas);
-    console.log(productosUtiles);
+    console.log("Agendas a mostrar:", productosAgendas);
+    console.log("Utiles a mostrar:", productosUtiles);
 
     if (document.getElementById("contenedor-agendas")) {
         mostrarProductos(

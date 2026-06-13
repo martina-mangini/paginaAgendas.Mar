@@ -2,7 +2,7 @@
     <p>Nombre: <%=producto.nombre%> </p>
     <p>ID: <%=producto.id%> </p>
     <p>Estado: <%= producto.activo ? 'Activo' : 'Inactivo' %> </p>
-    <img src="<%= `/imagenes/${producto.imagen}` %>"/>
+    <img height="100" src="<%= `/imagenes/${producto.imagen}` %>"/>
     <p>Categoria: <%=producto.categoria%> </p>
     <p>Precio: <%=producto.precio%> </p>
     <p>Descripcion: <%=producto.descripcion%> </p>

@@ -9,39 +9,7 @@ const renderLogin = (req, res) => {
 };
 
 const renderDashboardProductos = async (req, res) => {
-    //const productos = await buscarProductosDB();
-
-    // productos de prueba para ver el render
-    const productos = [
-        {
-        "id": 1,
-        "nombre": "Agenda Prestamistas",
-        "categoria": "agendas",
-        "precio": 22500,
-        "activo": true,
-        "descripcion": "Agenda personalizada especial para quienes se encargan de otorgar prestamos.",
-        "imagen": "sdad"
-    },
-
-    {
-        "id": 4,
-        "nombre": "util escolar",
-        "categoria": "utiles",
-        "precio": 11600,
-        "activo": false,
-        "descripcion": "Agenda personalizada para quienes son fanaticos de la pelicula del principito. Incluye ojoas personalizadas con el personaje, y tematica del mismo, a tu gusto",
-        "imagen": "saaas"
-    },
-
-    {
-        "id": 10,
-        "nombre": "Agenda Universitaria",
-        "categoria": "agendas",
-        "precio": 15000,
-        "activo": true,
-        "descripcion": "Agenda personalizada para univesitarios. Especial para anotar fechas importantes.",
-        "imagen": "ñañaña"
-    }]
+    const productos = await buscarProductosDB();
 
     res.render("dashboard-productos.ejs", { productos: productos });
 };
