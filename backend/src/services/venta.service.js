@@ -1,14 +1,15 @@
 // importo el modelo
 const Venta = require("../models/venta.model");
 const VentaProducto = require("../models/venta_producto.model");
+const { Venta: Compra, Producto: Articulo } = require("../relaciones");
 
 
 const buscarVentasDB = async () => {
-    return await Venta.findAll();
+    return await Venta.findAll({ include: [{ model: Articulo, through: { attributes: []} }] });
 };
 
 const buscarVentaPorIdDB = async (id) => {
-    return await Venta.findByPk(id);
+    return await Venta.findByPk(id, { include: [{ model: Articulo, through: { attributes: [] } }] });
 };
 
 const crearVentaDB = async (venta, productos) => {
@@ -29,7 +30,6 @@ const crearVentaDB = async (venta, productos) => {
 
 const descargarExcelVentasDB = async () => {
 };
-
 
 // exporto las funciones para usarlas en el controller
 module.exports = {

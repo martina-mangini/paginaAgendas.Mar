@@ -27,7 +27,5 @@ productoRouter.delete("/:id/desactivar", desactivarProducto);
 
 productoRouter.patch("/:id/reactivar", reactivarProducto);
 
-//productoRouter.delete("/:id", eliminarProducto);
-
 //exporto el router para usarlo desde el main
 module.exports = productoRouter;
