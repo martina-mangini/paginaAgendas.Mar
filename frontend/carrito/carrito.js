@@ -44,10 +44,44 @@ function advertenciaFinalizarCompraModal(){
     cancelarBtn.textContent = "Cancelar";
     cancelarBtn.className = "btn-modal";
 
-    finalizarBtn.addEventListener("click", () => {
-        localStorage.setItem("totalCompra", totalGeneral);
-        window.location.replace("../ticket/index.html");
-    })
+    // finalizarBtn.addEventListener("click", () => {
+    //     localStorage.setItem("totalCompra", totalGeneral);
+    //     window.location.replace("../ticket/index.html");
+    // })
+
+    finalizarBtn.addEventListener("click", async () => {
+        const carrito = JSON.parse(localStorage.getItem("arrayCarrito"));
+        const usuario = localStorage.getItem("usuario");
+
+        const fechaHoy = new Date().toLocaleString();
+
+        const productosParaBackend = carrito.map(producto => ({
+            id: producto.id,
+            cantidad: producto.cantidad,
+            precio: producto.precio
+        }));
+
+        const payload = {
+            fecha: fechaHoy.toLocaleString(),
+            nombre_usuario: usuario,
+            precio_total: totalGeneral,
+            productos: productosParaBackend
+        };
+
+        try {
+            await fetch("http://localhost:3000/ventas", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            localStorage.setItem("totalCompra", totalGeneral);
+            window.location.replace("../ticket/index.html");
+
+        } catch (error) {
+            console.error("Error al enviar la venta:", error);
+        }
+    });
 
     cancelarBtn.addEventListener("click", () => {
         fondoElement.remove();
