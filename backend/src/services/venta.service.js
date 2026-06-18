@@ -5,11 +5,11 @@ const { Venta: Compra, Producto: Articulo } = require("../relaciones");
 
 
 const buscarVentasDB = async () => {
-    return await Venta.findAll({ include: [{ model: Articulo, through: { attributes: []} }] });
+    return await Venta.findAll({ include: [{ model: Articulo, as: "DetalledeArticulos", through: { as: "DetalledeVenta",attributes: ["cantidad", "precio_unitario"]} }] });
 };
 
 const buscarVentaPorIdDB = async (id) => {
-    return await Venta.findByPk(id, { include: [{ model: Articulo, through: { attributes: [] } }] });
+    return await Venta.findByPk(id, { include: [{ model: Articulo, as: "DetalledeArticulos", through: { as: "DetalledeVenta",attributes: ["cantidad", "precio_unitario"] } }] });
 };
 
 const crearVentaDB = async (venta, productos) => {
