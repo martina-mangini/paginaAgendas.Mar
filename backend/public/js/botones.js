@@ -5,6 +5,8 @@ const botonesEliminar = document.querySelectorAll(".btn-eliminar");
 const botonesReactivar = document.querySelectorAll(".btn-reactivar");
 const btnEnviarModificacion = document.getElementById("btn-enviar-modificacion");
 const btnVolver = document.getElementById("btn-volver");
+const btnIngresar = document.getElementById("btn-ingresar");
+const btnAutocompletar = document.getElementById("btn-autocompletar");
 
 
 if (btnCrear){
@@ -123,5 +125,42 @@ function abrirModalConfirmacion(id, mensaje, metodo, url) {
 if (btnVolver){
     btnVolver.addEventListener("click", () => {
         window.location.href = "/panel-admin/productos";
+    });
+};
+
+
+if (btnIngresar){
+    btnIngresar.addEventListener("click", async (evento) => {
+        evento.preventDefault();
+        const contraseña = document.getElementById("password");
+        const usuario = document.getElementById("usuario");
+
+        if(usuario.value == "admin" && contraseña.value == "admin123"){
+            window.location.href = "/panel-admin/productos";
+        }
+        else{
+            alert("Usuario o contraseña incorrectos");
+            usuario.value = "" ;
+            contraseña.value = "";
+        }
+    });
+};
+
+if (btnAutocompletar){
+    btnAutocompletar.addEventListener("click", () => {
+        // evento.preventDefault();
+        const contraseña = document.getElementById("password");
+        const usuario = document.getElementById("usuario");
+
+        contraseña.value = "admin123";
+        usuario.value = "admin";
+
+        // const respuesta = await fetch(`/usuarios/${id}`, {
+        //     method: "GET"
+        // });
+
+        // const datosUsuario = await respuesta.json();
+        // contraseña.value = datosUsuario.contraseña;
+        // usuario.value = datosUsuario.usuario;
     });
 };
