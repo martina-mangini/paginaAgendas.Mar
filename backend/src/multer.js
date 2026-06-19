@@ -3,7 +3,7 @@ const multer = require("multer");
 const middlewareMulter = multer({
     dest: "public/imagenes/",
     limits: {
-      fileSize: 1024 * 1024 * 2, // admite hasta 2MB 
+      fileSize: 1024 * 1024 * 8, // admite hasta 8MB 
     },
     fileFilter: (req, file, callback) => {
         const tiposPermitidos = ["png", "jpg", "jpeg"];
