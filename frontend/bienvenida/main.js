@@ -17,3 +17,9 @@ form.addEventListener("submit", (e) =>{
     };
 });
 //-----------------------------------
+
+const adminBtn = document.getElementById("admin-btn");
+
+adminBtn.addEventListener("click", () => {
+    window.location.href = "http://localhost:3000/panel-admin/";
+});
