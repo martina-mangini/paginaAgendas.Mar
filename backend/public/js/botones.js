@@ -29,8 +29,24 @@ if (btnEnviarCreacion){
             method: "POST",
             body: formData
         });
-        //algun toastify de accion ejecutada con éxito) con algun timeout antes de recargar(?)
-        window.location.href = "/panel-admin/productos";
+
+        if (respuesta.ok) {
+            Toastify({
+                text: "Producto creado con éxito",
+                duration: 2000,
+                backgroundColor: "#2ecc71"
+            }).showToast();
+            setTimeout(() => {
+                window.location.href = "/panel-admin/productos";
+            }, 2000);
+        } else {
+            const datos = await respuesta.json();
+            Toastify({
+                text: datos.error || "Error al crear el producto",
+                duration: 3000,
+                backgroundColor: "#e74c3c"
+            }).showToast();
+        }
         });
 };
 
@@ -56,8 +72,24 @@ if (btnEnviarModificacion){
             method: "PUT",
             body: formData
         });
-        //algun toastify de accion ejecutada con éxito) con algun timeout antes de recargar(?)
-        window.location.href = "/panel-admin/productos";
+
+        if (respuesta.ok) {
+            Toastify({
+                text: "Producto modificado con éxito",
+                duration: 2000,
+                backgroundColor: "#2ecc71"
+            }).showToast();
+            setTimeout(() => {
+                window.location.href = "/panel-admin/productos";
+            }, 2000);
+        } else {
+            const datos = await respuesta.json();
+            Toastify({
+                text: datos.error || "Error al modificar el producto",
+                duration: 3000,
+                backgroundColor: "#e74c3c"
+            }).showToast();
+        }
     })
 };
 
@@ -66,9 +98,9 @@ if (botonesEliminar){
         boton.addEventListener("click", (evento) => {
             const id = evento.target.getAttribute("data-id");
             abrirModalConfirmacion(
-                id, 
-                "¿Está seguro de que quiere eliminar este producto?", 
-                "DELETE", 
+                id,
+                "¿Está seguro de que quiere eliminar este producto?",
+                "DELETE",
                 `/productos/${id}/desactivar`
             );
         });
@@ -80,9 +112,9 @@ if (botonesReactivar){
         boton.addEventListener("click", (evento) => {
             const id = evento.target.getAttribute("data-id");
             abrirModalConfirmacion(
-                id, 
-                "¿Está seguro de que quiere reactivar este producto?", 
-                "PATCH", 
+                id,
+                "¿Está seguro de que quiere reactivar este producto?",
+                "PATCH",
                 `/productos/${id}/reactivar`
             );
         });
@@ -144,7 +176,11 @@ if (btnIngresar){
         if (respuesta.ok) {
             window.location.href = "/panel-admin/productos";
         } else {
-            alert("Usuario o contraseña incorrectos");
+            Toastify({
+                text: "Usuario o contraseña incorrectos",
+                duration: 3000,
+                backgroundColor: "#e74c3c"
+            }).showToast();
             email.value = "";
             contraseña.value = "";
         }
