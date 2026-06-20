@@ -1,8 +1,14 @@
-//importo los metodos del service de productos
+const bcrypt = require("bcryptjs");
+
 const {
     buscarProductosDB,
     buscarProductosPorIdDB
 } = require("../services/producto.service");
+
+const {
+    crearUsuarioDB,
+    buscarUsuarioPorEmailDB
+} = require("../services/usuario.service");
 
 const renderLogin = (req, res) => {
     res.render("login.ejs");
@@ -31,10 +37,48 @@ const renderModificarProducto = async (req, res, next) => {
     }
 };
 
-// exporto las funciones para usarlas en el router
+const crearUsuario = async (req, res, next) => {
+    try {
+        const { email, contraseña } = req.body;
+        const usuario = await crearUsuarioDB(email, contraseña);
+        res.send(usuario);
+    } catch (error) {
+        next(error);
+    }
+};
+
+const procesarLogin = async (req, res, next) => {
+    try {
+        const { email, contraseña } = req.body;
+
+        const usuario = await buscarUsuarioPorEmailDB(email);
+
+        if (!usuario) {
+            const error = new Error("Usuario o contraseña incorrectos");
+            error.status = 401;
+            return next(error);
+        }
+
+        const contraseñaValida = await bcrypt.compare(contraseña, usuario.contraseña);
+
+        if (!contraseñaValida) {
+            const error = new Error("Usuario o contraseña incorrectos");
+            error.status = 401;
+            return next(error);
+        }
+
+        res.json({ ok: true });
+        
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     renderLogin,
     renderDashboardProductos,
     renderCrearProducto,
-    renderModificarProducto
+    renderModificarProducto,
+    crearUsuario,
+    procesarLogin
 };

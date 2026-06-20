@@ -133,14 +133,19 @@ if (btnIngresar){
     btnIngresar.addEventListener("click", async (evento) => {
         evento.preventDefault();
         const contraseña = document.getElementById("password");
-        const usuario = document.getElementById("usuario");
+        const email = document.getElementById("email");
 
-        if(usuario.value == "admin" && contraseña.value == "admin123"){
+        const respuesta = await fetch("/panel-admin/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email.value, contraseña: contraseña.value })
+        });
+
+        if (respuesta.ok) {
             window.location.href = "/panel-admin/productos";
-        }
-        else{
+        } else {
             alert("Usuario o contraseña incorrectos");
-            usuario.value = "" ;
+            email.value = "";
             contraseña.value = "";
         }
     });
@@ -148,19 +153,10 @@ if (btnIngresar){
 
 if (btnAutocompletar){
     btnAutocompletar.addEventListener("click", () => {
-        // evento.preventDefault();
         const contraseña = document.getElementById("password");
-        const usuario = document.getElementById("usuario");
+        const email = document.getElementById("email");
 
+        email.value = "admin@admin.com";
         contraseña.value = "admin123";
-        usuario.value = "admin";
-
-        // const respuesta = await fetch(`/usuarios/${id}`, {
-        //     method: "GET"
-        // });
-
-        // const datosUsuario = await respuesta.json();
-        // contraseña.value = datosUsuario.contraseña;
-        // usuario.value = datosUsuario.usuario;
     });
 };
