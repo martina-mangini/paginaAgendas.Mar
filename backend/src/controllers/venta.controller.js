@@ -6,29 +6,43 @@ const {
     descargarExcelVentasDB
 } = require("../services/venta.service");
 
-
-const buscarVentas = async (req,res) => {
-    const ventas = await buscarVentasDB();
-
-    res.send(ventas);
+const buscarVentas = async (req, res, next) => {
+    try {
+        const ventas = await buscarVentasDB();
+        res.send(ventas);
+    } catch (error) {
+        next(error);
+    }
 };
 
-const buscarVentaPorId = async (req,res) => {
-    const {id} = req.params;
-
-    const venta = await buscarVentaPorIdDB(id);
-    res.send(venta);
+const buscarVentaPorId = async (req, res, next) => {
+    try {
+        const { id } = req.params;
+        const venta = await buscarVentaPorIdDB(id);
+        res.send(venta);
+    } catch (error) {
+        next(error);
+    }
 };
 
-const crearVenta = async (req,res) => {
-    const {fecha, nombre_usuario, precio_total, productos} = req.body;
-    const venta = {fecha, nombre_usuario, precio_total};
+const crearVenta = async (req, res, next) => {
+    try {
+        const { fecha, nombre_usuario, precio_total, productos } = req.body;
+        const venta = { fecha, nombre_usuario, precio_total };
 
-    const ventaCreada = await crearVentaDB(venta, productos);
-    res.send(ventaCreada);
+        const ventaCreada = await crearVentaDB(venta, productos);
+        res.send(ventaCreada);
+    } catch (error) {
+        next(error);
+    }
 };
 
-const descargarVentas = async (req,res) => {
+const descargarVentas = async (req, res, next) => {
+    try {
+        // pendiente de implementación
+    } catch (error) {
+        next(error);
+    }
 };
 
 // exporto las funciones para usarlas en el router

@@ -6,26 +6,32 @@ const {
     modificarProducto,
     desactivarProducto,
     reactivarProducto,
-    eliminarProducto
 } = require("../controllers/productos.controller");
 
 //importo el multer
 const multerMW = require("../multer");
+
+//importo los middlewares de validación
+const {
+    validarIdProducto,
+    validarCrearProducto,
+    validarModificarProducto
+} = require("../middlewares/producto.middleware");
 
 //defino router
 const productoRouter = require("express").Router();
 
 productoRouter.get("/", buscarProductos);
 
-productoRouter.get("/:id", buscarProductosPorId);
+productoRouter.get("/:id", validarIdProducto, buscarProductosPorId);
 
-productoRouter.post("/", multerMW.single("imagen"), crearProducto);
+productoRouter.post("/", multerMW.single("imagen"), validarCrearProducto, crearProducto);
 
-productoRouter.put("/:id", multerMW.single("imagen"), modificarProducto);
+productoRouter.put("/:id", validarIdProducto, multerMW.single("imagen"), validarModificarProducto, modificarProducto);
 
-productoRouter.delete("/:id/desactivar", desactivarProducto);
+productoRouter.delete("/:id/desactivar", validarIdProducto, desactivarProducto);
 
-productoRouter.patch("/:id/reactivar", reactivarProducto);
+productoRouter.patch("/:id/reactivar", validarIdProducto, reactivarProducto);
 
 //exporto el router para usarlo desde el main
 module.exports = productoRouter;
