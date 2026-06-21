@@ -102,3 +102,24 @@ html[data-bs-theme="dark"]  #btn-productos{
 .btn-eliminar:hover{
     color: gray;
 }
+
+/* Vista celular */
+@media (max-width: 768px) {
+
+    /*oculto encabezados*/
+    th:nth-child(1),
+    th:nth-child(5) {
+        display: none;
+    }
+
+    /* oculto imagen y subtotal*/
+    td:nth-child(1),
+    td:nth-child(5) {
+        display: none;
+    }
+
+    /*compacto la tabla */
+    .table {
+        font-size: 0.9rem;
+    }
+}
