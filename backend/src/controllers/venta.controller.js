@@ -39,7 +39,23 @@ const crearVenta = async (req, res, next) => {
 
 const descargarVentas = async (req, res, next) => {
     try {
-        // pendiente de implementación
+
+        const libro_excel = await descargarExcelVentasDB();
+
+        res.setHeader(
+            "Content-Type",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        );
+
+        res.setHeader(
+            "Content-Disposition",
+            "attachment; filename=ventas.xlsx"
+        );
+
+        await libro_excel.xlsx.write(res);
+
+        res.end();
+
     } catch (error) {
         next(error);
     }

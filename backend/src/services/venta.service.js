@@ -1,6 +1,7 @@
 // importo el modelo
 const Venta = require("../models/venta.model");
 const VentaProducto = require("../models/venta_producto.model");
+const ExcelJS = require("exceljs");
 const { Venta: Compra, Producto: Articulo } = require("../relaciones");
 
 
@@ -29,6 +30,30 @@ const crearVentaDB = async (venta, productos) => {
 };
 
 const descargarExcelVentasDB = async () => {
+
+    const ventas = await Venta.findAll();
+
+    const libro_excel = new ExcelJS.Workbook();
+
+    const hoja_excel = libro_excel.addWorksheet("Ventas");
+
+    hoja_excel.columns = [
+        { header: "ID", key: "id", width: 10 },
+        { header: "Fecha", key: "fecha", width: 30 },
+        { header: "Usuario", key: "nombre_usuario", width: 30 },
+        { header: "Precio Total", key: "precio_total", width: 20 }
+    ];
+
+    ventas.forEach((venta) => {
+        hoja_excel.addRow({
+            id: venta.id,
+            fecha: venta.fecha,
+            nombre_usuario: venta.nombre_usuario,
+            precio_total: venta.precio_total
+        });
+    });
+
+    return libro_excel;
 };
 
 // exporto las funciones para usarlas en el controller
