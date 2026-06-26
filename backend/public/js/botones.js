@@ -122,6 +122,7 @@ if (botonesReactivar){
 };
 
 function abrirModalConfirmacion(id, mensaje, metodo, url) {
+
     const fondoElement = document.createElement("div");
     fondoElement.id = "contenedor-ventana-modal";
 
@@ -135,23 +136,57 @@ function abrirModalConfirmacion(id, mensaje, metodo, url) {
     confirmarBtn.textContent = "Confirmar";
     confirmarBtn.className = "btn-modal";
 
+
     const cancelarBtn = document.createElement("button");
     cancelarBtn.textContent = "Cancelar";
     cancelarBtn.className = "btn-modal";
 
+    
+    const botonesDiv = document.createElement("div");
+    botonesDiv.className = "contenedor-botones-modal";
+
+    botonesDiv.append(cancelarBtn, confirmarBtn);
+
+    
     confirmarBtn.addEventListener("click", async () => {
-        const respuesta = await fetch(url, { method: metodo });
-        window.location.reload();
-        //algun toastify de accion ejecutada con éxito) con algun timeout antes de recargar(?)
+
+        const respuesta = await fetch(url, {
+            method: metodo
+        });
+
+        if (respuesta.ok) {
+
+            Toastify({
+                text: "Operación realizada con éxito",
+                duration: 2000,
+                backgroundColor: "#2ecc71"
+            }).showToast();
+
+            fondoElement.remove();
+
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+
+        } else {
+
+            Toastify({
+                text: "Ocurrió un error",
+                duration: 2000,
+                backgroundColor: "#e74c3c"
+            }).showToast();
+        }
+
     });
 
     cancelarBtn.addEventListener("click", () => {
         fondoElement.remove();
     });
 
-    ventanaElement.append(textoElement, cancelarBtn, confirmarBtn);
-    fondoElement.append(ventanaElement);
-    document.body.append(fondoElement);
+    ventanaElement.append(textoElement, botonesDiv);
+    fondoElement.appendChild(ventanaElement);
+
+    document.body.appendChild(fondoElement);
 }
 
 if (btnVolver){
